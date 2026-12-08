@@ -22,7 +22,7 @@ function doPost(e) {
 function doGet() { return ContentService.createTextOutput("Todos Correm: ativo"); }
 
 function getSheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.openById("1w2TG7fUW26VDvWbIWlY9U5iM9Cz6knin-WGeg9SuPU8");
   let sh = ss.getSheetByName("Leads");
   if (!sh) { sh = ss.insertSheet("Leads"); }
   if (sh.getLastRow() === 0) {

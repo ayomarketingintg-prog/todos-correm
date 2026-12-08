@@ -215,7 +215,7 @@ footer p{margin:4px 0;max-width:680px}
 
 @media print{
   body{background:#fff;color:#000;font-size:11px}
-  .topbar,.hero,.how,.formsec,.weekbar,.sessions,.weekinfo,.cta,.actions,.toast,#warmBlock,.check,.noprint{display:none!important}
+  .topbar,.hero,.how,.formsec,.weekbar,.sessions,.weekinfo,.cta,.actions,.toast,#warmBlock,.check,.noprint,.sheet,.shareRow{display:none!important}
   .planhead{background:#fff;color:#000;padding:0 0 10px;border-bottom:2px solid #000}
   .planhead .sub,.meta small{color:#333}
   .planhead h1 span{color:#000}
@@ -229,6 +229,27 @@ footer p{margin:4px 0;max-width:680px}
   footer{padding:10px 0}
   @page{size:A4 landscape;margin:12mm}
 }
+
+/* imagem pra redes */
+.btn-sm{min-height:40px;padding:8px 14px;font-size:14px}
+.sbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.shareRow{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.btn-light{background:var(--on-ink);color:var(--ink)}
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(10,10,12,.6);display:flex;align-items:flex-end;justify-content:center}
+.panel{background:var(--surface);width:100%;max-width:520px;max-height:94vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+@media (min-width:700px){.sheet{align-items:center}.panel{border-radius:20px}}
+.panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.panel .top h3{font-size:26px;text-transform:uppercase}
+.preview{border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:0 auto;max-width:300px;background-color:#8a8a8f;background-image:linear-gradient(45deg,#a0a0a5 25%,transparent 25%,transparent 75%,#a0a0a5 75%),linear-gradient(45deg,#a0a0a5 25%,transparent 25%,transparent 75%,#a0a0a5 75%);background-size:22px 22px;background-position:0 0,11px 11px}
+.preview img{display:block;width:100%;height:auto}
+.seg{display:flex;background:var(--sunk);border-radius:12px;padding:4px;gap:2px;margin-top:12px}
+.seg button{flex:1;border:0;background:none;border-radius:9px;padding:9px 8px;font-weight:600;font-size:14px;color:var(--fg2);min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--brand-ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.cfields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.cfields .full{grid-column:1/-1}
+.cfields label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+.cfields input{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-size:16px}
+.cstatus{display:block;font-size:13px;color:var(--fg2);margin-top:8px;text-align:center}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -359,6 +380,7 @@ footer p{margin:4px 0;max-width:680px}
     <p class="sub" id="pSub"></p>
     <div class="meta" id="pMeta"></div>
     <div id="pAlerts"></div>
+    <div class="shareRow"><button type="button" class="btn btn-light btn-sm" id="startCardBtn">📸 Postar que comecei</button></div>
   </div></section>
 
   <div class="weekbar noprint"><div class="wrap">
@@ -417,6 +439,29 @@ footer p{margin:4px 0;max-width:680px}
   <p>A planilha é uma orientação geral e não substitui avaliação médica nem acompanhamento profissional individual. Sentiu dor no peito, tontura, falta de ar fora do normal ou dor que piora? Pare o treino e procure atendimento.</p>
   <p class="printonly" id="printNote"></p>
 </div></footer>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheettitle">
+  <div class="panel">
+    <div class="top"><h3 id="sheettitle">Imagem pra postar</h3><button type="button" class="btn btn-ghost btn-sm" id="closecard">Fechar</button></div>
+    <div class="preview"><img id="cardimg" alt="Prévia da imagem"></div>
+    <div class="seg" role="group" aria-label="Formato" id="fmtpick">
+      <button type="button" data-fmt="story" aria-pressed="true">Story 9:16</button>
+      <button type="button" data-fmt="feed" aria-pressed="false">Feed 4:5</button>
+    </div>
+    <div class="seg" role="group" aria-label="Fundo" id="stylepick">
+      <button type="button" data-style="dark" aria-pressed="true">Escuro</button>
+      <button type="button" data-style="light" aria-pressed="false">Claro</button>
+      <button type="button" data-style="clear" aria-pressed="false">Transparente</button>
+    </div>
+    <div class="cfields" id="cfields">
+      <label class="runf">Distância (km)<input id="f-dist" type="text" inputmode="decimal" placeholder="ex.: 5,2" autocomplete="off"></label>
+      <label class="runf">Tempo<input id="f-time" type="text" inputmode="numeric" placeholder="ex.: 32:15" autocomplete="off"></label>
+      <label class="full">Frase <small style="font-weight:400;color:var(--mute)">(opcional)</small><input id="f-quote" maxlength="50" placeholder="ex.: Um treino de cada vez" autocomplete="off"></label>
+    </div>
+    <div class="actions" style="margin-top:14px;justify-content:center"><button type="button" class="btn btn-brand" id="savecard" style="width:100%">Salvar imagem</button></div>
+    <span class="cstatus" id="cardstatus"></span>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -845,10 +890,12 @@ function renderWeek(){
         <button type="button" class="check ${isDone?"on":""}" data-k="${k}" aria-pressed="${isDone}">${isDone?"✓ Feito":"Marcar feito"}</button></div>
       ${body}
       <p class="sdesc" style="margin-top:8px;font-size:13px;color:var(--mute)">Gasto estimado: ~${kcal(item, ses, CUR)} kcal</p>
+      <div class="sbtns"><button type="button" class="btn btn-ghost btn-sm" data-card="${i}">📸 Gerar imagem pra postar</button></div>
     </article>`;
   }).join("");
 }
 $("#sessions").addEventListener("click", e => {
+  const cb = e.target.closest("[data-card]"); if(cb){ openCard({kind:"session", i:+cb.dataset.card, w:WEEK}); return; }
   const b = e.target.closest(".check"); if(!b) return;
   const on = !b.classList.contains("on"); setDone(b.dataset.k, on);
   renderWeek(); renderWeeks();
@@ -908,6 +955,139 @@ $("#shareBtn").addEventListener("click", async () => {
   }catch(e){ prompt("Copie o link da sua planilha:", url); }
 });
 $("#topMyPlan").addEventListener("click", e => { e.preventDefault(); const s = store.get("tc_plan"); if(s) openPlan(s); });
+
+
+/* ================== IMAGEM PRA REDES ================== */
+const MONTHS = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+let cardCtx = null, cardStyle = store.get("tc_style") || "dark", cardFmt = store.get("tc_fmt") || "story", lastCard = null, drawSeq = 0;
+function parseDist(v){ const n = parseFloat(String(v).replace(",",".")); return n > 0 && n < 100 ? n : 0; }
+function parseTime(v){ v = String(v).trim(); if(!v) return 0;
+  if(/^\d+$/.test(v)){ if(v.length <= 2) return +v*60; const s = +v.slice(-2), m = +v.slice(0,-2); return m*60+s; }
+  const p = v.split(/[:.,h]/).map(Number); if(p.some(isNaN)) return 0;
+  return p.length === 3 ? p[0]*3600+p[1]*60+p[2] : p[0]*60+(p[1]||0); }
+function fmtSec(t){ t = Math.round(t); const h = Math.floor(t/3600), m = Math.floor(t%3600/60), s = t%60;
+  return h ? `${h}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}` : `${m}:${String(s).padStart(2,"0")}`; }
+function wrapLines(ctx, text, maxW){ const words = String(text).split(" "), lines = []; let line = "";
+  words.forEach(w => { const t = line ? line+" "+w : w; if(ctx.measureText(t).width > maxW && line){ lines.push(line); line = w; } else line = t; });
+  if(line) lines.push(line); return lines; }
+
+function cardData(){
+  const {T, days, d} = CUR, now = new Date();
+  const date = `${String(now.getDate()).padStart(2,"0")} ${MONTHS[now.getMonth()]} ${now.getFullYear()}`;
+  const dist = parseDist($("#f-dist").value), secs = parseTime($("#f-time").value), stats = [];
+  if(dist) stats.push(["Distância", `${String(+dist.toFixed(2)).replace(".",",")} km`]);
+  if(secs) stats.push(["Tempo", fmtSec(secs)]);
+  if(dist && secs) stats.push(["Pace", `${fmtSec(secs/dist)}/km`]);
+  const quote = $("#f-quote").value.trim();
+  if(cardCtx.kind === "start"){
+    return {badge:"COMECEI", big:"8 SEMANAS", sub:T.name, lines:[`Objetivo: ${T.goal}`, `5 treinos por semana · ${days.map(x=>DAYS[x]).join(" ")}`],
+      date, stats:[], quote, fname:`todos-correm-comecei.png`};
+  }
+  const ses = T.sessions[cardCtx.i], item = ses.w[cardCtx.w];
+  const title = item.test ? "Teste" : ses.title;
+  return {badge:"TREINO FEITO", big:`SEMANA ${cardCtx.w+1}`, sub:title, lines:[item.s], date, stats, quote,
+    fname:`todos-correm-semana${cardCtx.w+1}-${ses.key}.png`};
+}
+
+async function drawCard(){
+  try{ await Promise.all(['800 200px "Barlow Condensed"','700 60px "Barlow Condensed"','600 30px "Archivo"','700 44px "Archivo"','500 30px "Archivo"'].map(f=>document.fonts.load(f))); }catch(e){}
+  const W = 1080, H = cardFmt === "story" ? 1920 : 1350, P = 90;
+  const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  const clear = cardStyle === "clear";
+  const pal = cardStyle === "light"
+    ? {fg:"#14161A", mute:"#5E6066", acc:"#E2470F", line:"rgba(20,22,26,.15)"}
+    : {fg:"#FFFFFF", mute:"rgba(255,255,255,.8)", acc: clear ? "#FFFFFF" : "#FF5A1F", line:"rgba(255,255,255,.35)"};
+  if(cardStyle === "dark"){
+    x.fillStyle = "#14161A"; x.fillRect(0,0,W,H);
+    // raias de pista
+    x.save(); x.globalAlpha = .07; x.strokeStyle = "#FFFFFF"; x.lineWidth = 4;
+    for(let i=-6;i<14;i++){ x.beginPath(); x.moveTo(i*110, H); x.lineTo(W/2 + (i-4)*22, H*0.55); x.stroke(); }
+    x.restore();
+    const g = x.createRadialGradient(W*0.85, H*0.1, 10, W*0.85, H*0.1, W*0.9);
+    g.addColorStop(0,"rgba(255,90,31,.35)"); g.addColorStop(1,"rgba(255,90,31,0)"); x.fillStyle = g; x.fillRect(0,0,W,H);
+  }
+  if(cardStyle === "light"){ x.fillStyle = "#F5F4F0"; x.fillRect(0,0,W,H); x.fillStyle = "#FF5A1F"; x.fillRect(0,H-24,W,24); }
+  const sh = on => { if(clear && on){ x.shadowColor="rgba(0,0,0,.5)"; x.shadowBlur=18; x.shadowOffsetY=3; } else { x.shadowColor="transparent"; x.shadowBlur=0; x.shadowOffsetY=0; } };
+  const ls = v => { if("letterSpacing" in x) x.letterSpacing = v; };
+  const D = cardData();
+
+  x.font = '700 46px "Archivo", sans-serif';
+  const subLines = wrapLines(x, D.sub, W-2*P);
+  x.font = '500 36px "Archivo", sans-serif';
+  const bodyLines = D.lines.flatMap(l => wrapLines(x, l, W-2*P));
+  const blocks = [];
+  blocks.push({h:110, draw:y => {
+    x.font = '800 40px "Barlow Condensed", sans-serif'; ls("4px");
+    const tw = x.measureText(D.badge).width + 56;
+    sh(true); x.fillStyle = pal.acc; x.beginPath(); x.roundRect ? x.roundRect(P, y, tw, 70, 35) : x.rect(P,y,tw,70); x.fill();
+    sh(false); x.fillStyle = clear ? "#14161A" : (cardStyle==="light" ? "#FFFFFF" : "#14161A"); x.fillText(D.badge, P+28, y+50); ls("0px"); sh(true);
+  }});
+  blocks.push({h:200, draw:y => { x.font = '800 190px "Barlow Condensed", sans-serif'; x.fillStyle = pal.fg; x.fillText(D.big, P-6, y+170); }});
+  blocks.push({h:subLines.length*56+16, draw:y => { x.font = '700 46px "Archivo", sans-serif'; x.fillStyle = pal.acc; subLines.forEach((l,i)=>x.fillText(l, P, y+44+i*56)); }});
+  blocks.push({h:bodyLines.length*48+20, draw:y => { x.font = '500 36px "Archivo", sans-serif'; x.fillStyle = pal.fg; bodyLines.forEach((l,i)=>x.fillText(l, P, y+40+i*48)); }});
+  blocks.push({h:70, draw:y => { x.font = '700 44px "Barlow Condensed", sans-serif'; ls("2px"); x.fillStyle = pal.mute; x.fillText(D.date.toUpperCase(), P, y+50); ls("0px"); }});
+  if(D.stats.length){ blocks.push({h:170, draw:y => {
+    sh(false); x.strokeStyle = pal.line; x.lineWidth = 2; x.beginPath(); x.moveTo(P, y+16); x.lineTo(W-P, y+16); x.stroke(); sh(true);
+    const cw = (W-2*P)/3; D.stats.forEach((s,i) => { const cx = P+i*cw;
+      x.font = '600 26px "Archivo", sans-serif'; ls("3px"); x.fillStyle = pal.mute; x.fillText(s[0].toUpperCase(), cx, y+66); ls("0px");
+      x.font = '800 78px "Barlow Condensed", sans-serif'; x.fillStyle = pal.fg; x.fillText(s[1], cx, y+146); });
+  }}); }
+  if(D.quote){ x.font = 'italic 500 38px "Archivo", sans-serif'; const q = wrapLines(x, `“${D.quote}”`, W-2*P);
+    blocks.push({h:q.length*50+30, draw:y => { x.font = 'italic 500 38px "Archivo", sans-serif'; x.fillStyle = pal.fg; q.forEach((l,i)=>x.fillText(l, P, y+50+i*50)); }}); }
+  // assinatura
+  const brand = y => {
+    const s = 48; sh(true); x.fillStyle = clear ? "#FFFFFF" : "#FF5A1F"; x.beginPath(); x.roundRect ? x.roundRect(P, y, s, s, 12) : x.rect(P,y,s,s); x.fill(); sh(false);
+    x.strokeStyle = "#14161A"; x.lineWidth = 6; x.lineCap = "round";
+    [[0.7,0.28],[0.5,0.5],[0.85,0.72]].reverse().forEach(([len,yy],k)=>{ x.beginPath(); x.moveTo(P+11, y+s*[0.28,0.5,0.72][k]); x.lineTo(P+11+(s-22)*[0.4,0.65,0.95][k], y+s*[0.28,0.5,0.72][k]); x.stroke(); });
+    sh(true); x.font = '800 44px "Barlow Condensed", sans-serif'; ls("2px"); x.fillStyle = pal.fg; x.fillText("TODOS CORREM", P+s+18, y+40); ls("0px");
+    x.font = '500 26px "Archivo", sans-serif'; x.fillStyle = pal.mute; x.textAlign = "right"; x.fillText("Planilha de corrida grátis", W-P, y+36); x.textAlign = "left";
+  };
+  const total = blocks.reduce((a,b)=>a+b.h, 0);
+  const brandY = H - P - 48 - (cardStyle==="light" ? 10 : 0);
+  let y = clear ? brandY - 70 - total : Math.max(P+40, (H - total)/2 - 40);
+  sh(true); blocks.forEach(b => { b.draw(y); y += b.h; });
+  brand(brandY); sh(false);
+  return {canvas:c, fname:D.fname};
+}
+async function refreshCard(){
+  const seq = ++drawSeq; const r = await drawCard(); if(seq !== drawSeq) return;
+  lastCard = r; $("#cardimg").src = r.canvas.toDataURL("image/png");
+}
+function syncPickers(){
+  $$("#stylepick button").forEach(b => b.setAttribute("aria-pressed", b.dataset.style === cardStyle));
+  $$("#fmtpick button").forEach(b => b.setAttribute("aria-pressed", b.dataset.fmt === cardFmt));
+  $("#cardstatus").textContent = cardStyle === "clear" ? "O fundo transparente fica por cima da sua foto, como no Strava." : "";
+}
+function openCard(ctx){
+  cardCtx = ctx;
+  const isRun = ctx.kind === "session" && CUR.T.sessions[ctx.i].type === "run";
+  $$("#cfields .runf").forEach(el => el.hidden = !isRun);
+  if(!isRun){ $("#f-dist").value = ""; $("#f-time").value = ""; }
+  $("#sheettitle").textContent = ctx.kind === "start" ? "Postar que comecei" : "Treino pra postar";
+  $("#sheet").hidden = false; syncPickers(); refreshCard();
+}
+$("#startCardBtn").addEventListener("click", () => openCard({kind:"start"}));
+$("#closecard").onclick = () => { $("#sheet").hidden = true; };
+$("#sheet").addEventListener("click", e => { if(e.target.id === "sheet") $("#sheet").hidden = true; });
+document.addEventListener("keydown", e => { if(e.key === "Escape") $("#sheet").hidden = true; });
+$("#stylepick").addEventListener("click", e => { const b = e.target.closest("[data-style]"); if(!b) return; cardStyle = b.dataset.style; store.set("tc_style", cardStyle); syncPickers(); refreshCard(); });
+$("#fmtpick").addEventListener("click", e => { const b = e.target.closest("[data-fmt]"); if(!b) return; cardFmt = b.dataset.fmt; store.set("tc_fmt", cardFmt); syncPickers(); refreshCard(); });
+["f-dist","f-time","f-quote"].forEach(id => $("#"+id).addEventListener("input", () => refreshCard()));
+$("#savecard").onclick = async () => {
+  const st = $("#cardstatus"); if(!lastCard) await refreshCard();
+  const blob = await new Promise(r => lastCard.canvas.toBlob(r, "image/png"));
+  const file = new File([blob], lastCard.fname, {type:"image/png"});
+  try{
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file], title:"Todos Correm"});
+      st.textContent = "Pronto! Escolha Instagram, WhatsApp ou Salvar imagem."; return;
+    }
+  }catch(err){ if(err && err.name === "AbortError"){ st.textContent = "Compartilhamento cancelado."; return; } }
+  const url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = url; a.download = lastCard.fname; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  st.textContent = "Imagem baixada. Se não aparecer, toque e segure a imagem acima pra salvar.";
+};
 
 /* ================== INÍCIO ================== */
 (function init(){
