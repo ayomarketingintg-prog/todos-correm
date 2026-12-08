@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Todos Correm · Planilha de corrida grátis</title>
-<meta name="description" content="Monte sua planilha de corrida gratuita e personalizada: 8 semanas, 5 treinos por semana, do zero aos 10 km.">
+<title>Todos Correm · Planilha de corrida personalizada</title>
+<meta name="description" content="Monte sua planilha de corrida personalizada: 8 semanas, 5 treinos por semana, do zero aos 10 km. A primeira semana é grátis.">
 <meta name="theme-color" content="#14161A">
-<meta property="og:title" content="Todos Correm · Planilha de corrida grátis">
-<meta property="og:description" content="8 semanas, 5 treinos por semana, montada pro seu nível em 2 minutos.">
+<meta property="og:title" content="Todos Correm · Planilha de corrida personalizada">
+<meta property="og:description" content="8 semanas, 5 treinos por semana, montada pro seu nível em 2 minutos. Primeira semana grátis.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FF5A1F'/%3E%3Cpath d='M14 42h36M14 32h26M14 22h16' stroke='%2314161A' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -250,6 +250,28 @@ footer p{margin:4px 0;max-width:680px}
 .cfields label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
 .cfields input{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-size:16px}
 .cstatus{display:block;font-size:13px;color:var(--fg2);margin-top:8px;text-align:center}
+
+.wk button.lock{color:var(--mute)}
+.wk button.lock::before{content:"🔒";font-size:10px;position:absolute;top:2px;right:4px}
+.pay{background:var(--ink);color:var(--on-ink);border-radius:20px;padding:26px 22px;margin-top:14px}
+.pay h3{font-size:clamp(34px,7vw,46px);line-height:.95;text-transform:uppercase}
+.pay h3 span{color:var(--brand)}
+.pay p{color:#CFCECA;margin:10px 0 0}
+.pay ul{padding-left:18px;color:#CFCECA;margin:12px 0 18px}
+.pay .price{font-family:var(--display);font-weight:800;font-size:54px;line-height:1;margin:6px 0 16px}
+.pay .price small{font-family:var(--body);font-size:16px;font-weight:600;color:#9C9B97}
+.pay .btns{display:flex;flex-direction:column;gap:10px}
+.pay .codeRow{display:flex;gap:8px;margin-top:6px}
+.pay .codeRow input{flex:1;min-width:0;border:1.5px solid #3A3D44;background:#1E2026;color:#fff;border-radius:999px;padding:12px 16px;font-size:16px;text-transform:uppercase;letter-spacing:.06em}
+.pay .msg{font-size:14px;min-height:20px;margin-top:6px;color:#FFB59A}
+.teaser{display:grid;gap:8px;margin-top:14px}
+.teaser div{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;color:var(--fg2)}
+.teaser b{color:var(--fg)}
+.subok{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--easy);color:#fff;border-radius:999px;padding:4px 10px;margin-left:8px;vertical-align:middle}
+.next{background:var(--surface);border:2px solid var(--brand);border-radius:18px;padding:22px;margin-top:18px}
+.next h3{font-size:32px;text-transform:uppercase}
+.next .t5{margin:12px 0}
+td.lk{color:var(--mute);font-style:italic}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -263,14 +285,14 @@ footer p{margin:4px 0;max-width:680px}
 <!-- ============ INÍCIO ============ -->
 <main id="viewStart">
   <section class="hero"><div class="wrap">
-    <div class="eyebrow" style="color:#9C9B97">Projeto gratuito de corrida</div>
+    <div class="eyebrow" style="color:#9C9B97">Planilha de corrida personalizada</div>
     <h1 style="margin-top:10px">Todo mundo<br>pode <span>correr.</span></h1>
-    <p class="lead">Responda umas perguntas rápidas e receba uma planilha de 8 semanas montada pro seu nível, do primeiro trote até os 10 km.</p>
-    <a class="btn btn-brand" href="#form" id="startBtn">Montar minha planilha grátis</a>
+    <p class="lead">Responda umas perguntas rápidas e receba uma planilha de 8 semanas montada pro seu nível, do primeiro trote até os 10 km. A primeira semana é por nossa conta.</p>
+    <a class="btn btn-brand" href="#form" id="startBtn">Começar grátis</a>
     <div class="facts">
       <div><b>8</b><small>semanas de progressão</small></div>
       <div><b>5</b><small>treinos por semana</small></div>
-      <div><b>2 min</b><small>pra montar</small></div>
+      <div><b>7 dias</b><small>grátis pra testar</small></div>
     </div>
   </div></section>
 
@@ -278,7 +300,7 @@ footer p{margin:4px 0;max-width:680px}
     <div class="eyebrow">Como funciona</div>
     <ol>
       <li><b>Conta sobre você</b><span>Nível de corrida, objetivo, dias livres e um check-up rápido de saúde.</span></li>
-      <li><b>Recebe a planilha</b><span>Corrida e fortalecimento em 8 semanas, com semana de descanso ativo e teste no final.</span></li>
+      <li><b>Treina 7 dias grátis</b><span>A primeira semana sai na hora. Gostou? Continue as 8 semanas por R$ 49,99/mês e suba de nível no final.</span></li>
       <li><b>Marca cada treino</b><span>Seu progresso fica salvo no celular. Dá pra baixar em PDF.</span></li>
     </ol>
   </div></section>
@@ -413,7 +435,7 @@ footer p{margin:4px 0;max-width:680px}
     <section class="cta" id="cta">
       <div class="eyebrow" style="color:#9C9B97">Quer ir mais longe?</div>
       <h2 style="margin-top:8px">Acompanhamento <span>de perto</span></h2>
-      <p>Esta planilha é um ponto de partida genérico. Com acompanhamento individual de uma profissional de educação física, o treino é feito pra você:</p>
+      <p>A planilha segue um modelo por nível. Com acompanhamento individual de uma profissional de educação física, o treino é feito sob medida pra você:</p>
       <ul>
         <li>Avaliação física completa e reavaliações</li>
         <li>Treino de corrida e musculação prescritos pro seu corpo e rotina</li>
@@ -435,7 +457,7 @@ footer p{margin:4px 0;max-width:680px}
 </main>
 
 <footer><div class="wrap">
-  <p><b>Todos Correm</b> · projeto gratuito de incentivo à corrida.</p>
+  <p><b>Todos Correm</b> · planilhas de corrida pra todo mundo começar e evoluir.</p>
   <p>A planilha é uma orientação geral e não substitui avaliação médica nem acompanhamento profissional individual. Sentiu dor no peito, tontura, falta de ar fora do normal ou dor que piora? Pare o treino e procure atendimento.</p>
   <p class="printonly" id="printNote"></p>
 </div></footer>
@@ -471,6 +493,12 @@ const CONFIG = {
   // URL do Apps Script (Google Planilhas) que recebe os contatos. Vazio = não envia.
   LEADS_URL: "",
   WHATSAPP: "5535933004353",
+  PRICE: "R$ 49,99",
+  // Link do plano de assinatura da InfinitePay. Vazio = o botão abre o WhatsApp.
+  PAY_URL: "",
+  FREE_WEEKS: 1,
+  // códigos mensais (só o hash fica no site)
+  CODES: [["2026-12","86ac392239774c5b62280587ad37e1b73088b57dc4cdc90a90797b436771b745"],["2027-01","26f9261665a5648775ef8fc52e36275a9b15931672a2397ff1decb910d76ca28"],["2027-02","7d26b0b1aa6e73dec3f8bbb484494ce28f2785db1fd705623e0643a1e92bcc9a"],["2027-03","ff852f409535701fdf125ad65c2d07d4ef5a9e1838175944a459ddab56275049"],["2027-04","f0cf38301e1d14319c27061558068ccb34ab473b2fe34440a5d60865cff376bc"],["2027-05","8feb937cf06a4d519df54c79c1fd592163cd9aac6eee31d87be556f347de17e7"],["2027-06","5d8a54ffb60c9a33eb3ba2cc33c52b7559e608a2e7fa802bb6fd597d086b52a7"],["2027-07","017e5e1b01fea82a7d762ebf2de843f387db757b32897cd1ab489796cf93c1e8"],["2027-08","4757686d93309c14bf6e800d7818547efcd74f6ddc98674161958e4069063524"],["2027-09","6756258a8bda91becddba5087ce015c84d3c6a7333ae315494db8f5165d1d33c"],["2027-10","610d061f78cce2aa5fc0b91f390cf3d0fba00b95a29461be2657903cc0631903"],["2027-11","21c1148cdf922873f10ac6e2aaf96ed8c7a7a859b9b743ffa8b4d6d739648b7d"],["2027-12","034f1d0ec88ebe9002e0781a5ceeef831aa53c2bd03cd0ebef64b79c239d7420"]],
 };
 
 /* ================== UTIL ================== */
@@ -677,6 +705,7 @@ const PARQ = [
 
 /* ================== MOTOR ================== */
 function pickTrack(d){
+  if(d.forceTrack && TRACKS[d.forceTrack]) return d.forceTrack;
   const bmi = d.peso / Math.pow(d.altura/100, 2);
   if(d.exp === "zero") return (bmi >= 30 || d.idade >= 60 || d.parqYes) ? "A_low" : "A";
   if(d.exp === "pouco") return "B";
@@ -786,6 +815,7 @@ function sendLead(d, plan){
     dias: plan.days.map(x=>DAYS[x]).join(" "), trilha: plan.T.name,
     parq_alerta: d.parqYes ? "SIM" : "não",
     parq_respostas: d.parq.map((x,i)=> x ? (i+1) : null).filter(Boolean).join(","),
+    assinante: subActive() ? "sim" : "não",
     origem: q.get("utm_source") || q.get("origem") || document.referrer || "direto",
     campanha: q.get("utm_campaign") || "",
   });
@@ -816,13 +846,14 @@ function openPlan(saved, fresh){
   $("#topMyPlan").hidden = true;
   // semana atual pela data
   const wk = Math.floor((Date.now() - saved.created) / (7*864e5));
-  WEEK = Math.max(0, Math.min(7, fresh ? 0 : wk));
+  WEEK = Math.max(0, Math.min(7, fresh ? 0 : wk)); if(isLocked(WEEK)) WEEK = 0;
   renderHead(); renderWeeks(); renderWeek(); renderZones(); renderOverview(); renderWarm(); renderCTA();
   window.scrollTo({top:0});
 }
 function renderHead(){
   const {T, d, p5, days, tk} = CUR;
   $("#pTitle").innerHTML = `${esc(firstName(d.nome))},<br><span>${esc(T.name)}</span>`;
+  $("#pEyebrow").innerHTML = "Planilha de 8 semanas" + (subActive() ? '<span class="subok">Assinante</span>' : " · 1ª semana grátis");
   $("#pSub").textContent = T.sub;
   const bmi = d.peso / Math.pow(d.altura/100,2);
   $("#pMeta").innerHTML = [
@@ -842,7 +873,7 @@ function weekComplete(w){
   const done = getDone(); return CUR.T.sessions.every((_,i)=> done[`${w}_${i}`]);
 }
 function renderWeeks(){
-  $("#wk").innerHTML = Array.from({length:8},(_,i)=>`<button type="button" role="tab" aria-selected="${i===WEEK}" class="${i===WEEK?"on":""} ${weekComplete(i)?"full":""}" data-w="${i}">${i+1}</button>`).join("");
+  $("#wk").innerHTML = Array.from({length:8},(_,i)=>`<button type="button" role="tab" aria-selected="${i===WEEK}" class="${i===WEEK?"on":""} ${weekComplete(i)?"full":""} ${isLocked(i)?"lock":""}" data-w="${i}" aria-label="Semana ${i+1}${isLocked(i)?" (assinantes)":""}">${i+1}</button>`).join("");
 }
 $("#wk").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; WEEK = +b.dataset.w; renderWeeks(); renderWeek(); });
 
@@ -866,6 +897,7 @@ function estTime(item, ses){
 function renderWeek(){
   const {T, days} = CUR, wi = WEEKINFO[WEEK], done = getDone();
   $("#weekinfo").innerHTML = `<h2>Semana ${WEEK+1}</h2><span class="tag ${wi.cls||""}">${wi.tag}</span><p>${wi.txt}</p>`;
+  if(isLocked(WEEK)){ $("#sessions").innerHTML = paywallHTML(); return; }
   $("#sessions").innerHTML = T.sessions.map((ses, i) => {
     const item = ses.w[WEEK], k = `${WEEK}_${i}`, isDone = !!done[k];
     const z = item.z || ses.z, Z = ZONES[z] || {};
@@ -892,7 +924,7 @@ function renderWeek(){
       <p class="sdesc" style="margin-top:8px;font-size:13px;color:var(--mute)">Gasto estimado: ~${kcal(item, ses, CUR)} kcal</p>
       <div class="sbtns"><button type="button" class="btn btn-ghost btn-sm" data-card="${i}">📸 Gerar imagem pra postar</button></div>
     </article>`;
-  }).join("");
+  }).join("") + (WEEK === 7 && subActive() ? nextHTML() : "");
 }
 $("#sessions").addEventListener("click", e => {
   const cb = e.target.closest("[data-card]"); if(cb){ openCard({kind:"session", i:+cb.dataset.card, w:WEEK}); return; }
@@ -918,7 +950,9 @@ function renderZones(){
 function renderOverview(){
   const {T, days} = CUR;
   const head = `<tr><th>Semana</th>${T.sessions.map((s,i)=>`<th>${DAYS[days[i]]}</th>`).join("")}</tr>`;
-  const rows = Array.from({length:8},(_,w)=>`<tr><td>${w+1}<br><span style="font-weight:400;font-size:11px;color:var(--mute)">${WEEKINFO[w].tag}</span></td>${T.sessions.map(s=>{
+  const rows = Array.from({length:8},(_,w)=> isLocked(w)
+    ? `<tr><td>${w+1}</td><td class="lk" colspan="${T.sessions.length}">🔒 Liberada pra assinantes</td></tr>`
+    : `<tr><td>${w+1}<br><span style="font-weight:400;font-size:11px;color:var(--mute)">${WEEKINFO[w].tag}</span></td>${T.sessions.map(s=>{
     const it = s.w[w], Z = ZONES[it.z||s.z]||{};
     const c = s.type==="str" ? "--str" : (it.test ? "--hard" : Z.c);
     return `<td style="--c:var(${c})"><em>${esc(it.test ? "Teste" : s.title)}</em>${esc(it.s)}</td>`;
@@ -956,6 +990,97 @@ $("#shareBtn").addEventListener("click", async () => {
 });
 $("#topMyPlan").addEventListener("click", e => { e.preventDefault(); const s = store.get("tc_plan"); if(s) openPlan(s); });
 
+
+
+/* ================== ASSINATURA ================== */
+async function sha(txt){ const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""); }
+function subActive(){ const a = store.get("tc_sub"); return !!(a && a.exp > Date.now()); }
+function isLocked(w){ return w >= CONFIG.FREE_WEEKS && !subActive(); }
+async function redeem(code){
+  code = String(code||"").trim().toUpperCase().replace(/\s+/g,"");
+  if(!code) return "Digite o código que você recebeu.";
+  const h = await sha("tc:" + code), now = new Date();
+  const hit = CONFIG.CODES.find(c => c[1] === h);
+  if(!hit) return "Código não encontrado. Confira e tente de novo.";
+  const [y,m] = hit[0].split("-").map(Number);
+  const start = new Date(y, m-1, 1), exp = new Date(y, m, 11); // vale no mês e até o dia 10 do seguinte
+  if(now < new Date(y, m-1, 1) - 864e5*3) return "Esse código ainda não está valendo.";
+  if(now >= exp) return "Esse código venceu. Peça o código deste mês.";
+  store.set("tc_sub", {exp: exp.getTime(), month: hit[0]});
+  return "";
+}
+function payHref(){
+  if(CONFIG.PAY_URL) return CONFIG.PAY_URL;
+  const n = CUR ? CUR.d.nome : "";
+  return `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(`Oi! Sou ${n} e quero assinar o Todos Correm (${CONFIG.PRICE}/mês) pra continuar minha planilha.`)}`;
+}
+function codeHref(){
+  const n = CUR ? CUR.d.nome : "";
+  return `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(`Oi! Sou ${n}, já assinei o Todos Correm e quero meu código de acesso.`)}`;
+}
+function paywallHTML(){
+  const {T, days} = CUR;
+  const teaser = T.sessions.map((s,i)=>{ const it = s.w[WEEK]; const Z = ZONES[it.z||s.z]||{}; const c = s.type==="str" ? "--str" : (it.test?"--hard":Z.c);
+    return `<div style="border-left-color:var(${c})"><span><b>${DAYN[days[i]]}</b> · ${esc(it.test?"Teste":s.title)}</span><span>🔒</span></div>`; }).join("");
+  return `<div class="pay">
+    <div class="eyebrow" style="color:#9C9B97">Sua semana grátis acabou</div>
+    <h3 style="margin-top:8px">Continue <span>evoluindo</span></h3>
+    <p>A semana ${WEEK+1} e todo o resto da sua planilha estão prontos pra você.</p>
+    <ul>
+      <li>As 8 semanas completas da sua planilha, com ritmos e progressão</li>
+      <li>Ao terminar, a planilha do próximo nível com o seu novo tempo</li>
+      <li>Imagens pra postar cada treino</li>
+    </ul>
+    <div class="price">${CONFIG.PRICE}<small> /mês</small></div>
+    <div class="btns">
+      <a class="btn btn-brand" href="${payHref()}" target="_blank" rel="noopener">Assinar por ${CONFIG.PRICE}/mês</a>
+      <a class="btn btn-ghost" style="color:#fff;border-color:#3A3D44" href="${codeHref()}" target="_blank" rel="noopener">Já paguei, quero meu código</a>
+    </div>
+    <div class="qlabel" style="margin-top:20px;color:#fff">Já tem o código?</div>
+    <form class="codeRow" id="codeForm"><input id="codeIn" placeholder="CORRE-XXXXX" autocomplete="off" autocapitalize="characters" aria-label="Código de assinante"><button class="btn btn-light btn-sm" type="submit">Liberar</button></form>
+    <div class="msg" id="codeMsg" role="alert"></div>
+  </div>
+  <div class="teaser">${teaser}</div>`;
+}
+document.addEventListener("submit", async e => {
+  if(e.target.id !== "codeForm") return;
+  e.preventDefault();
+  const err = await redeem($("#codeIn").value);
+  if(err){ $("#codeMsg").textContent = err; return; }
+  toast("Assinatura liberada! Bons treinos 🧡");
+  renderHead(); renderWeeks(); renderWeek(); renderOverview();
+});
+
+/* próximo nível */
+const NEXT = {A_low:"A", A:"B", B:"C", C:"D", D:"E", E:"E"};
+const NEXT_EXP = {A:"zero", B:"pouco", C:"5k", D:"5k", E:"10k"};
+const NEXT_OBJ = {A:"comecar", B:"5k", C:"5kmelhor", D:"10k", E:"10kmelhor"};
+function nextHTML(){
+  const nt = NEXT[CUR.tk], T2 = TRACKS[nt], needT = ["C","D","E"].includes(nt);
+  const is10 = CUR.tk === "D" || CUR.tk === "E";
+  return `<div class="next">
+    <div class="eyebrow">Terminou as 8 semanas?</div>
+    <h3 style="margin-top:6px">Suba de nível: ${esc(T2.name)}</h3>
+    <p class="sdesc">${esc(T2.sub)}</p>
+    ${needT ? `<div class="qlabel">Seu tempo no teste de ${is10?"10":"5"} km</div>
+      <div class="t5"><input type="number" id="nxMin" inputmode="numeric" min="12" max="140" placeholder="min" aria-label="Minutos"> <b>:</b> <input type="number" id="nxSeg" inputmode="numeric" min="0" max="59" placeholder="seg" aria-label="Segundos"></div>` : ""}
+    <button type="button" class="btn btn-brand" id="nextBtn">Gerar meu próximo ciclo</button>
+    <div class="err" id="nextErr"></div>
+  </div>`;
+}
+document.addEventListener("click", e => {
+  if(e.target.id !== "nextBtn") return;
+  const nt = NEXT[CUR.tk], needT = ["C","D","E"].includes(nt), is10 = CUR.tk === "D" || CUR.tk === "E";
+  const d = {...CUR.d, forceTrack: nt, exp: NEXT_EXP[nt], obj: NEXT_OBJ[nt]};
+  if(needT){
+    const m = +($("#nxMin").value||0), s = +($("#nxSeg").value||0), tot = m*60 + s;
+    if(!(m > 0) || s > 59){ $("#nextErr").textContent = "Coloque o tempo do seu teste."; return; }
+    d.t5 = is10 ? Math.round(tot / Math.pow(2, 1.06)) : tot;
+    if(d.t5 < 13*60 || d.t5 > 60*60){ $("#nextErr").textContent = "Esse tempo parece estranho. Confira."; return; }
+  }
+  const saved = {d, created: Date.now(), id: Date.now().toString(36)};
+  store.set("tc_plan", saved); openPlan(saved, true); toast("Novo ciclo pronto! 🚀");
+});
 
 /* ================== IMAGEM PRA REDES ================== */
 const MONTHS = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
@@ -1040,7 +1165,7 @@ async function drawCard(){
     x.strokeStyle = "#14161A"; x.lineWidth = 6; x.lineCap = "round";
     [[0.7,0.28],[0.5,0.5],[0.85,0.72]].reverse().forEach(([len,yy],k)=>{ x.beginPath(); x.moveTo(P+11, y+s*[0.28,0.5,0.72][k]); x.lineTo(P+11+(s-22)*[0.4,0.65,0.95][k], y+s*[0.28,0.5,0.72][k]); x.stroke(); });
     sh(true); x.font = '800 44px "Barlow Condensed", sans-serif'; ls("2px"); x.fillStyle = pal.fg; x.fillText("TODOS CORREM", P+s+18, y+40); ls("0px");
-    x.font = '500 26px "Archivo", sans-serif'; x.fillStyle = pal.mute; x.textAlign = "right"; x.fillText("Planilha de corrida grátis", W-P, y+36); x.textAlign = "left";
+    x.font = '500 26px "Archivo", sans-serif'; x.fillStyle = pal.mute; x.textAlign = "right"; x.fillText("Planilha de corrida", W-P, y+36); x.textAlign = "left";
   };
   const total = blocks.reduce((a,b)=>a+b.h, 0);
   const brandY = H - P - 48 - (cardStyle==="light" ? 10 : 0);
