@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Todos Correm · Planilha de corrida grátis</title>
+<meta name="description" content="Monte sua planilha de corrida gratuita e personalizada: 8 semanas, 5 treinos por semana, do zero aos 10 km.">
+<meta name="theme-color" content="#14161A">
+<meta property="og:title" content="Todos Correm · Planilha de corrida grátis">
+<meta property="og:description" content="8 semanas, 5 treinos por semana, montada pro seu nível em 2 minutos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FF5A1F'/%3E%3Cpath d='M14 42h36M14 32h26M14 22h16' stroke='%2314161A' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Archivo:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#F5F4F0; --surface:#FFFFFF; --sunk:#ECEAE4; --line:#DDDAD2;
+  --fg:#14161A; --fg2:#45474D; --mute:#7A7C82;
+  --brand:#FF5A1F; --brand-ink:#C73F0D; --brand-soft:#FFE6DC; --on-brand:#14161A;
+  --ink:#14161A; --on-ink:#F5F4F0;
+  --easy:#178A79; --easy-soft:#DDF2EE; --mod:#B37A0A; --mod-soft:#FBF0D8;
+  --hard:#CC3D31; --hard-soft:#FBE4E1; --str:#5B4BC4; --str-soft:#E8E5FA; --walk:#3D7A2E; --walk-soft:#E3F1DE;
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#101114; --surface:#191B20; --sunk:#22252B; --line:#30333A;
+  --fg:#EFEEEA; --fg2:#C2C3C7; --mute:#8D8F95;
+  --brand:#FF6A33; --brand-ink:#FF8A5C; --brand-soft:#3A2116; --on-brand:#14161A;
+  --ink:#0A0B0D; --on-ink:#F5F4F0;
+  --easy:#4CC7B2; --easy-soft:#173330; --mod:#E5B24C; --mod-soft:#352B16; --hard:#FF7A6E; --hard-soft:#3A1E1C;
+  --str:#A79BFF; --str-soft:#26223F; --walk:#86CC70; --walk-soft:#1D2C19; color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;margin:0}
+a{color:var(--brand-ink)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px;border-radius:6px}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.005em;margin:0;text-wrap:balance}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:600}
+
+/* topo */
+.topbar{background:var(--ink);color:var(--on-ink)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:.02em;text-transform:uppercase;color:inherit;text-decoration:none}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--brand);display:grid;place-items:center}
+.logo i svg{display:block}
+.toplink{color:var(--on-ink);opacity:.8;font-size:14px;text-decoration:none;font-weight:600}
+.toplink:hover{opacity:1}
+
+/* hero */
+.hero{background:var(--ink);color:var(--on-ink);padding:44px 0 56px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -2px -10%;height:120px;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.06) 46px 48px);transform:perspective(300px) rotateX(55deg);transform-origin:bottom;pointer-events:none}
+.hero h1{font-size:clamp(48px,11vw,96px);line-height:.88;text-transform:uppercase}
+.hero h1 span{color:var(--brand)}
+.hero p.lead{font-size:clamp(17px,2.6vw,20px);max-width:560px;margin:18px 0 26px;color:#D4D3CF}
+.facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;position:relative;z-index:1}
+.facts div{display:flex;flex-direction:column}
+.facts b{font-family:var(--display);font-size:34px;line-height:1;color:var(--brand)}
+.facts small{font-size:13px;color:#B5B4B0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 24px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .15s,background .15s;min-height:48px}
+.btn:active{transform:scale(.97)}
+.btn-brand{background:var(--brand);color:var(--on-brand)}
+.btn-brand:hover{background:#FF7240}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--fg)}
+.btn-ghost:hover{border-color:var(--fg2)}
+.btn-wa{background:#1FAF55;color:#fff}
+.btn-wa:hover{background:#1A9A4A}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* como funciona */
+.how{padding:40px 0 8px}
+.how ol{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;counter-reset:s}
+.how li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;counter-increment:s}
+.how li::before{content:counter(s);font-family:var(--display);font-weight:800;font-size:30px;color:var(--brand);display:block;line-height:1}
+.how li b{display:block;margin:6px 0 2px}
+.how li span{color:var(--fg2);font-size:15px}
+
+/* formulário */
+.formsec{padding:32px 0 56px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+@media (min-width:640px){.card{padding:30px}}
+.steps{display:flex;gap:6px;margin-bottom:22px}
+.steps i{flex:1;height:5px;border-radius:3px;background:var(--sunk)}
+.steps i.on{background:var(--brand)}
+.step h2{font-size:34px;line-height:1;text-transform:uppercase}
+.step > p{color:var(--fg2);margin:6px 0 20px}
+.grid{display:grid;gap:14px}
+@media (min-width:560px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+label.f small{font-weight:400;color:var(--mute)}
+input[type=text],input[type=tel],input[type=number]{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:12px 14px;font-size:16px;min-height:48px}
+input:focus{border-color:var(--brand);outline:none}
+.t5{display:flex;align-items:center;gap:8px}
+.t5 input{text-align:center;max-width:90px}
+.choices{display:grid;gap:10px}
+.choice{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:var(--bg);transition:border-color .15s,background .15s}
+.choice:hover{border-color:var(--fg2)}
+.choice input{margin:3px 0 0;accent-color:var(--brand);width:18px;height:18px;flex:none}
+.choice b{display:block;font-size:15px}
+.choice span{color:var(--fg2);font-size:14px}
+.choice:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+.qlabel{font-weight:700;margin:22px 0 10px;font-size:15px}
+.qlabel:first-child{margin-top:0}
+.days{display:flex;gap:8px;flex-wrap:wrap}
+.day{position:relative}
+.day input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.day span{display:grid;place-items:center;width:56px;height:56px;border-radius:14px;border:1.5px solid var(--line);font-weight:700;background:var(--bg);font-size:14px}
+.day input:checked + span{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.day input:focus-visible + span{outline:2.5px solid var(--brand);outline-offset:2px}
+.daycount{margin-top:10px;font-size:14px;color:var(--fg2)}
+.daycount.bad{color:var(--hard)}
+.parq{display:grid;gap:8px}
+.pq{display:flex;justify-content:space-between;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.pq p{margin:0;font-size:15px}
+.yn{display:flex;gap:6px;flex:none}
+.yn label{position:relative}
+.yn input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.yn span{display:grid;place-items:center;min-width:52px;height:40px;border-radius:10px;border:1.5px solid var(--line);font-weight:700;font-size:14px;background:var(--bg)}
+.yn input:checked + span{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.yn input[value=sim]:checked + span{background:var(--hard);border-color:var(--hard);color:#fff}
+.yn input:focus-visible + span{outline:2.5px solid var(--brand);outline-offset:2px}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:20px;font-size:14px;color:var(--fg2)}
+.consent input{width:20px;height:20px;accent-color:var(--brand);flex:none;margin-top:1px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.err{color:var(--hard);font-size:14px;margin-top:12px;min-height:20px}
+
+/* plano */
+.planhead{background:var(--ink);color:var(--on-ink);padding:30px 0 26px}
+.planhead h1{font-size:clamp(38px,8vw,64px);line-height:.92;text-transform:uppercase}
+.planhead h1 span{color:var(--brand)}
+.planhead .sub{color:#C9C8C4;margin-top:10px;max-width:620px}
+.meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px}
+.meta div{display:flex;flex-direction:column}
+.meta small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9C9B97;font-weight:600}
+.meta b{font-family:var(--display);font-size:24px;font-weight:700;line-height:1.1}
+.alert{border-radius:var(--r);padding:16px 18px;margin-top:20px;font-size:15px;border:1.5px solid}
+.alert b{display:block;margin-bottom:2px}
+.alert.red{background:var(--hard-soft);border-color:var(--hard);color:var(--fg)}
+.alert.soft{background:var(--brand-soft);border-color:var(--brand);color:var(--fg)}
+.weekbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.weekbar .wrap{display:flex;align-items:center;gap:10px}
+.weekbar .lbl{font-weight:700;font-size:14px;white-space:nowrap}
+.wk{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.wk::-webkit-scrollbar{display:none}
+.wk button{flex:none;min-width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;position:relative}
+.wk button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.wk button.full::after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--easy)}
+.weekinfo{margin:22px 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.weekinfo h2{font-size:32px;text-transform:uppercase}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--sunk);color:var(--fg2)}
+.tag.load{background:var(--easy-soft);color:var(--easy)}
+.tag.test{background:var(--brand-soft);color:var(--brand-ink)}
+.weekinfo p{width:100%;margin:4px 0 0;color:var(--fg2);font-size:15px}
+.sessions{display:grid;gap:12px;margin-top:14px}
+.ses{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c,var(--line));border-radius:var(--r);padding:16px 18px}
+.ses.done{opacity:.62}
+.shead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.sday{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.ses h3{font-size:26px;line-height:1.05;margin-top:2px}
+.mainset{font-family:var(--display);font-size:22px;font-weight:700;margin:8px 0 2px;line-height:1.2}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.stat{background:var(--sunk);border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;min-width:84px}
+.stat small{font-size:11px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.stat b{font-size:15px}
+.sdesc{color:var(--fg2);font-size:15px;margin:8px 0 0}
+.check{flex:none;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:8px 12px;background:var(--bg);font-weight:600;font-size:14px;min-height:40px}
+.check.on{background:var(--easy);border-color:var(--easy);color:#fff}
+.exlist{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.exlist li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:6px 0;font-size:15px}
+.exlist li:last-child{border-bottom:0}
+.exlist a{color:var(--fg);text-decoration-color:var(--brand);text-underline-offset:3px}
+.exlist span{color:var(--fg2);white-space:nowrap}
+details.more{margin-top:10px}
+details.more summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--brand-ink)}
+details.more p{margin:6px 0 0;font-size:14px;color:var(--fg2)}
+
+.block{margin-top:40px}
+.block h2{font-size:30px;text-transform:uppercase}
+.block > p{color:var(--fg2);margin:6px 0 14px}
+.zones{display:grid;gap:8px}
+.zone{display:grid;grid-template-columns:12px 1fr auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.zone i{width:12px;height:36px;border-radius:4px;background:var(--c)}
+.zone b{display:block}
+.zone span{color:var(--fg2);font-size:14px}
+.zone .zr{text-align:right;font-size:14px}
+.zone .zr b{font-size:15px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table.ov{border-collapse:collapse;width:100%;min-width:720px;font-size:13px}
+table.ov th,table.ov td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+table.ov th{background:var(--sunk);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+table.ov td:first-child{font-weight:700;white-space:nowrap}
+table.ov td em{font-style:normal;display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--c)}
+.warm{display:grid;gap:10px}
+.warm .wg{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.warm .wg h3{font-size:20px;display:flex;justify-content:space-between}
+.warm .wg h3 small{font-family:var(--body);font-size:13px;color:var(--mute);font-weight:600}
+
+.cta{margin:48px 0 0;background:var(--ink);color:var(--on-ink);border-radius:20px;padding:28px 24px;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(32px,6vw,44px);line-height:.95;text-transform:uppercase}
+.cta h2 span{color:var(--brand)}
+.cta p{color:#CFCECA;max-width:560px}
+.cta ul{padding-left:18px;color:#CFCECA;margin:10px 0 20px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:13px}
+footer p{margin:4px 0;max-width:680px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;transition:transform .25s;z-index:20}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.printonly{display:none}
+
+@media print{
+  body{background:#fff;color:#000;font-size:11px}
+  .topbar,.hero,.how,.formsec,.weekbar,.sessions,.weekinfo,.cta,.actions,.toast,#warmBlock,.check,.noprint{display:none!important}
+  .planhead{background:#fff;color:#000;padding:0 0 10px;border-bottom:2px solid #000}
+  .planhead .sub,.meta small{color:#333}
+  .planhead h1 span{color:#000}
+  .block{margin-top:14px;break-inside:avoid}
+  .tablewrap{overflow:visible;border:0}
+  table.ov{min-width:0;font-size:10px}
+  table.ov th{background:#eee}
+  .zone{border:1px solid #ccc;padding:6px 10px}
+  .printonly{display:block}
+  .alert{border:1px solid #000;background:#fff}
+  footer{padding:10px 0}
+  @page{size:A4 landscape;margin:12mm}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <a class="logo" href="./"><i><svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 46h44M10 32h30M10 18h18" stroke="#14161A" stroke-width="8" stroke-linecap="round"/></svg></i>Todos Correm</a>
+  <a class="toplink" href="#" id="topMyPlan" hidden>Minha planilha</a>
+</div></div>
+
+<!-- ============ INÍCIO ============ -->
+<main id="viewStart">
+  <section class="hero"><div class="wrap">
+    <div class="eyebrow" style="color:#9C9B97">Projeto gratuito de corrida</div>
+    <h1 style="margin-top:10px">Todo mundo<br>pode <span>correr.</span></h1>
+    <p class="lead">Responda umas perguntas rápidas e receba uma planilha de 8 semanas montada pro seu nível, do primeiro trote até os 10 km.</p>
+    <a class="btn btn-brand" href="#form" id="startBtn">Montar minha planilha grátis</a>
+    <div class="facts">
+      <div><b>8</b><small>semanas de progressão</small></div>
+      <div><b>5</b><small>treinos por semana</small></div>
+      <div><b>2 min</b><small>pra montar</small></div>
+    </div>
+  </div></section>
+
+  <section class="how"><div class="wrap">
+    <div class="eyebrow">Como funciona</div>
+    <ol>
+      <li><b>Conta sobre você</b><span>Nível de corrida, objetivo, dias livres e um check-up rápido de saúde.</span></li>
+      <li><b>Recebe a planilha</b><span>Corrida e fortalecimento em 8 semanas, com semana de descanso ativo e teste no final.</span></li>
+      <li><b>Marca cada treino</b><span>Seu progresso fica salvo no celular. Dá pra baixar em PDF.</span></li>
+    </ol>
+  </div></section>
+
+  <section class="formsec" id="form"><div class="wrap">
+    <form class="card" id="wizard" novalidate>
+      <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+
+      <!-- passo 1 -->
+      <div class="step" data-step="1">
+        <div class="eyebrow">Passo 1 de 4</div>
+        <h2>Sobre você</h2>
+        <p>Usamos esses dados pra ajustar o volume dos treinos.</p>
+        <div class="grid g2">
+          <label class="f">Nome<input type="text" name="nome" autocomplete="name" required></label>
+          <label class="f">WhatsApp <small>com DDD</small><input type="tel" name="whats" inputmode="tel" autocomplete="tel" placeholder="(35) 90000-0000" required></label>
+        </div>
+        <div class="grid g3" style="margin-top:14px">
+          <label class="f">Idade<input type="number" name="idade" inputmode="numeric" min="14" max="90" required></label>
+          <label class="f">Peso <small>kg</small><input type="number" name="peso" inputmode="decimal" min="30" max="250" step="0.1" required></label>
+          <label class="f">Altura <small>cm</small><input type="number" name="altura" inputmode="numeric" min="120" max="220" required></label>
+        </div>
+        <label class="f" style="margin-top:14px">Cidade <small>opcional</small><input type="text" name="cidade" autocomplete="address-level2"></label>
+      </div>
+
+      <!-- passo 2 -->
+      <div class="step" data-step="2" hidden>
+        <div class="eyebrow">Passo 2 de 4</div>
+        <h2>Sua corrida hoje</h2>
+        <p>Seja sincero: a planilha certa é a que você consegue cumprir.</p>
+        <div class="qlabel">Qual frase descreve melhor você agora?</div>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="exp" value="zero"><div><b>Não corro</b><span>Sou sedentário ou estou parado há muito tempo.</span></div></label>
+          <label class="choice"><input type="radio" name="exp" value="pouco"><div><b>Corro um pouco</b><span>Consigo trotar alguns minutos, ou até 20 min, às vezes alternando com caminhada.</span></div></label>
+          <label class="choice"><input type="radio" name="exp" value="5k"><div><b>Corro 5 km sem parar</b><span>Já tenho uma base, quero evoluir.</span></div></label>
+          <label class="choice"><input type="radio" name="exp" value="10k"><div><b>Corro 10 km ou mais</b><span>Treino com frequência e quero performance.</span></div></label>
+        </div>
+        <div class="qlabel">Qual é o seu objetivo pras próximas 8 semanas?</div>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="obj" value="comecar"><div><b>Começar a correr</b><span>Criar o hábito e correr 30 min sem parar.</span></div></label>
+          <label class="choice"><input type="radio" name="obj" value="5k"><div><b>Completar 5 km</b></div></label>
+          <label class="choice"><input type="radio" name="obj" value="5kmelhor"><div><b>Baixar meu tempo nos 5 km</b></div></label>
+          <label class="choice"><input type="radio" name="obj" value="10k"><div><b>Completar 10 km</b></div></label>
+          <label class="choice"><input type="radio" name="obj" value="10kmelhor"><div><b>Baixar meu tempo nos 10 km</b></div></label>
+        </div>
+        <div id="t5wrap" hidden>
+          <div class="qlabel">Quanto tempo você leva pra correr 5 km? <small style="font-weight:400;color:var(--mute)">(opcional, mas deixa os ritmos personalizados)</small></div>
+          <div class="t5"><input type="number" name="t5min" inputmode="numeric" min="14" max="70" placeholder="min" aria-label="Minutos"> <b>:</b> <input type="number" name="t5seg" inputmode="numeric" min="0" max="59" placeholder="seg" aria-label="Segundos"></div>
+        </div>
+        <div class="qlabel">Onde você vai treinar?</div>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="local" value="rua" checked><div><b>Na rua, parque ou pista</b></div></label>
+          <label class="choice"><input type="radio" name="local" value="esteira"><div><b>Na esteira</b><span>Mostramos a velocidade em km/h.</span></div></label>
+          <label class="choice"><input type="radio" name="local" value="ambos"><div><b>Nos dois</b></div></label>
+        </div>
+      </div>
+
+      <!-- passo 3 -->
+      <div class="step" data-step="3" hidden>
+        <div class="eyebrow">Passo 3 de 4</div>
+        <h2>Seus dias de treino</h2>
+        <p>Escolha <b>5 dias</b>. O último dia da semana fica com o treino mais longo.</p>
+        <div class="days" id="days">
+          <label class="day"><input type="checkbox" name="dias" value="1" checked><span>SEG</span></label>
+          <label class="day"><input type="checkbox" name="dias" value="2" checked><span>TER</span></label>
+          <label class="day"><input type="checkbox" name="dias" value="3"><span>QUA</span></label>
+          <label class="day"><input type="checkbox" name="dias" value="4" checked><span>QUI</span></label>
+          <label class="day"><input type="checkbox" name="dias" value="5" checked><span>SEX</span></label>
+          <label class="day"><input type="checkbox" name="dias" value="6" checked><span>SÁB</span></label>
+          <label class="day"><input type="checkbox" name="dias" value="0"><span>DOM</span></label>
+        </div>
+        <div class="daycount" id="daycount">5 de 5 dias escolhidos</div>
+      </div>
+
+      <!-- passo 4 -->
+      <div class="step" data-step="4" hidden>
+        <div class="eyebrow">Passo 4 de 4</div>
+        <h2>Check-up rápido</h2>
+        <p>Questionário de prontidão para atividade física (PAR-Q). Responda com calma.</p>
+        <div class="parq" id="parq"></div>
+        <label class="consent"><input type="checkbox" name="aceite" required><span>Autorizo o uso dos meus dados para gerar a planilha e aceito receber contato pelo WhatsApp sobre treinos e acompanhamento. Posso pedir para sair a qualquer momento.</span></label>
+      </div>
+
+      <div class="err" id="err" role="alert"></div>
+      <div class="nav">
+        <button type="button" class="btn btn-ghost" id="back" hidden>Voltar</button>
+        <span></span>
+        <button type="button" class="btn btn-brand" id="next">Continuar</button>
+      </div>
+    </form>
+  </div></section>
+</main>
+
+<!-- ============ PLANILHA ============ -->
+<main id="viewPlan" hidden>
+  <section class="planhead"><div class="wrap">
+    <div class="eyebrow" style="color:#9C9B97" id="pEyebrow">Planilha de 8 semanas</div>
+    <h1 style="margin-top:8px" id="pTitle"></h1>
+    <p class="sub" id="pSub"></p>
+    <div class="meta" id="pMeta"></div>
+    <div id="pAlerts"></div>
+  </div></section>
+
+  <div class="weekbar noprint"><div class="wrap">
+    <span class="lbl">Semana</span>
+    <div class="wk" id="wk" role="tablist" aria-label="Semanas"></div>
+  </div></div>
+
+  <div class="wrap">
+    <div class="weekinfo" id="weekinfo"></div>
+    <div class="sessions" id="sessions"></div>
+
+    <section class="block" id="zonesBlock">
+      <h2>Seus ritmos</h2>
+      <p id="zonesIntro"></p>
+      <div class="zones" id="zones"></div>
+    </section>
+
+    <section class="block" id="ovBlock">
+      <h2>Visão geral</h2>
+      <p>As 8 semanas de uma vez, pra imprimir ou colar na geladeira.</p>
+      <div class="tablewrap"><table class="ov" id="ov"></table></div>
+    </section>
+
+    <section class="block" id="warmBlock">
+      <h2>Aquecimento</h2>
+      <p>Faça antes dos treinos de intensidade (tiros, ritmo forte e teste). Nos treinos leves, 5 min de caminhada ou trote bem leve já resolvem.</p>
+      <div class="warm" id="warm"></div>
+    </section>
+
+    <section class="cta" id="cta">
+      <div class="eyebrow" style="color:#9C9B97">Quer ir mais longe?</div>
+      <h2 style="margin-top:8px">Acompanhamento <span>de perto</span></h2>
+      <p>Esta planilha é um ponto de partida genérico. Com acompanhamento individual de uma profissional de educação física, o treino é feito pra você:</p>
+      <ul>
+        <li>Avaliação física completa e reavaliações</li>
+        <li>Treino de corrida e musculação prescritos pro seu corpo e rotina</li>
+        <li>Ajustes semanais conforme sua evolução e seu cansaço</li>
+        <li>Preparação pra provas de 5 km, 10 km e 21 km</li>
+      </ul>
+      <a class="btn btn-wa" id="waBtn" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>
+        Quero acompanhamento
+      </a>
+    </section>
+
+    <div class="actions noprint">
+      <button class="btn btn-ghost" id="printBtn" type="button">Baixar PDF</button>
+      <button class="btn btn-ghost" id="shareBtn" type="button">Copiar link da planilha</button>
+      <button class="btn btn-ghost" id="redoBtn" type="button">Refazer planilha</button>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <p><b>Todos Correm</b> · projeto gratuito de incentivo à corrida.</p>
+  <p>A planilha é uma orientação geral e não substitui avaliação médica nem acompanhamento profissional individual. Sentiu dor no peito, tontura, falta de ar fora do normal ou dor que piora? Pare o treino e procure atendimento.</p>
+  <p class="printonly" id="printNote"></p>
+</div></footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ================== CONFIGURAÇÃO ================== */
+const CONFIG = {
+  // URL do Apps Script (Google Planilhas) que recebe os contatos. Vazio = não envia.
+  LEADS_URL: "",
+  WHATSAPP: "5535933004353",
+};
+
+/* ================== UTIL ================== */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} },
+};
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2600); }
+const DAYN = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const DAYS = ["DOM","SEG","TER","QUA","QUI","SEX","SÁB"];
+function fmtPace(sec){ sec=Math.round(sec); const m=Math.floor(sec/60), s=sec%60; return m+":"+String(s).padStart(2,"0"); }
+function kmh(secPerKm){ return (3600/secPerKm).toFixed(1).replace(".",","); }
+function firstName(n){ return String(n||"").trim().split(/\s+/)[0] || ""; }
+
+/* ================== LINKS DE EXERCÍCIOS ================== */
+const FW = (id, slug) => `https://fitwill.app/pt-br/exercise/${id}/${slug}/`;
+const YT = id => `https://www.youtube.com/watch?v=${id}`;
+const YS = q => `https://www.youtube.com/results?search_query=${encodeURIComponent(q+" como fazer")}`;
+const EX = {
+  "Agachamento livre": YS("agachamento livre peso corporal"),
+  "Ponte de glúteo": YS("ponte de glúteo"),
+  "Ponte com marcha": FW("3561","glute-bridge-march"),
+  "Ponte unilateral": YS("ponte de glúteo unilateral"),
+  "Afundo alternado": FW("0336","dumbbell-lunge"),
+  "Afundo búlgaro": FW("2290","dumbbell-bulgarian-split-squat"),
+  "Step-up no degrau": FW("0431","dumbbell-step-up"),
+  "Agachamento na parede": YS("agachamento isométrico na parede"),
+  "Stiff unilateral": YS("stiff unilateral peso corporal"),
+  "Panturrilha em pé": YS("elevação de panturrilha em pé no degrau"),
+  "Panturrilha unilateral": YS("elevação de panturrilha unilateral"),
+  "Saltitos de tornozelo": FW("4904","toe-jump"),
+  "Prancha frontal": YT("2_e4I-brfqs"),
+  "Prancha lateral": YT("JLgYXJpz8_g"),
+  "Dead bug": YT("g_BYB0R-4Ws"),
+  "Bird dog": YT("N7n5pePJc6E"),
+  "Superman": FW("0804","superman"),
+  "Flexão de braço": FW("0662","push-up"),
+  "Mountain climber": FW("0630","mountain-climber"),
+};
+
+/* ================== ZONAS ================== */
+// fator sobre o ritmo de 5 km (seg/km): [rápido, lento]
+const ZONES = {
+  regen: {name:"Regenerativo", pse:"PSE 2–3", f:[1.32,1.42], c:"--easy", d:"Bem leve, dá pra conversar sem esforço."},
+  leve:  {name:"Leve",         pse:"PSE 3–4", f:[1.22,1.32], c:"--easy", d:"Confortável, dá pra conversar em frases."},
+  longo: {name:"Longão",       pse:"PSE 3–4", f:[1.20,1.30], c:"--easy", d:"Ritmo de conversa, sem pressa. O objetivo é o tempo em pé."},
+  mod:   {name:"Moderado",     pse:"PSE 5–6", f:[1.10,1.16], c:"--mod",  d:"Respiração acelerada, fala em frases curtas."},
+  tempo: {name:"Limiar (ritmo forte)", pse:"PSE 6–7", f:[1.05,1.09], c:"--mod",  d:"Forte mas sustentável, fala só palavras soltas."},
+  int:   {name:"Intervalado",  pse:"PSE 8",   f:[0.99,1.03], c:"--hard", d:"Ritmo de prova de 5 km. Difícil, mas controlado."},
+  tiro:  {name:"Tiro curto",   pse:"PSE 8–9", f:[0.93,0.97], c:"--hard", d:"Rápido e solto, sem sprint total."},
+  trote: {name:"Trote (caminhada-corrida)", pse:"PSE 4–5", f:null, c:"--walk", d:"Trote leve. Se não conseguir falar, diminua."},
+  cam:   {name:"Caminhada rápida", pse:"PSE 3–4", f:null, c:"--walk", d:"Passos largos e braços ativos, ritmo de quem está atrasado."},
+};
+function zoneRange(z, p5){
+  const Z = ZONES[z]; if(!Z || !Z.f || !p5) return null;
+  const fast = p5*Z.f[0], slow = p5*Z.f[1];
+  return {pace:`${fmtPace(fast)}–${fmtPace(slow)}`, kmh:`${kmh(slow)}–${kmh(fast)}`, mid:(fast+slow)/2};
+}
+
+/* ================== BANCO DE TREINOS ==================
+ Cada trilha tem 5 sessões (ordem de encaixe nos dias escolhidos).
+ Cada sessão: tipo run|str, z (zona principal), w = 8 semanas.
+ Item de semana: {s: série principal, z?: zona, km?: km estimados, min?: minutos, r?: recuperação, n?: nota}
+====================================================== */
+const STR_BASE_A = {name:"Fortalecimento A", ex:[["Agachamento livre","10–12"],["Ponte de glúteo","12–15"],["Afundo alternado","8 /perna"],["Panturrilha em pé","15"],["Prancha frontal","20–30 s"],["Bird dog","8 /lado"]]};
+const STR_BASE_B = {name:"Fortalecimento B", ex:[["Step-up no degrau","8 /perna"],["Ponte unilateral","8 /perna"],["Agachamento na parede","30 s"],["Panturrilha unilateral","10 /perna"],["Prancha lateral","20 s /lado"],["Dead bug","8 /lado"]]};
+const STR_RUN = {name:"Força para corredores", ex:[["Afundo búlgaro","8 /perna"],["Stiff unilateral","8 /perna"],["Step-up no degrau","10 /perna"],["Panturrilha unilateral","12–15 /perna"],["Saltitos de tornozelo","2 × 20"],["Prancha lateral","30 s /lado"],["Dead bug","10 /lado"]]};
+const STR_ROUNDS = ["2 voltas","2 voltas","3 voltas","1–2 voltas leves","3 voltas","3 voltas","3 voltas","2 voltas leves"];
+const strWeeks = () => STR_ROUNDS.map(r => ({s:`Circuito · ${r}`, min: r.startsWith("3")?30:20}));
+
+const TRACKS = {
+  A: {
+    name:"Do zero aos 30 minutos", short:"Iniciante",
+    goal:"Correr 30 minutos sem parar",
+    sub:"Caminhada e trote alternados, aumentando o tempo correndo aos poucos, com fortalecimento 2× na semana pra proteger as articulações.",
+    sessions:[
+      {key:"r1", type:"run", title:"Caminhada + trote", z:"trote", warm:"5 min de caminhada antes e 5 min depois.",
+       w:[{s:"8 × (1 min trote + 2 min caminhada)",min:34},{s:"8 × (1:30 trote + 1:30 caminhada)",min:34},{s:"6 × (2 min trote + 1 min caminhada)",min:28},{s:"6 × (1:30 trote + 1:30 caminhada)",min:28},{s:"5 × (3 min trote + 1 min caminhada)",min:30},{s:"4 × (5 min trote + 1 min caminhada)",min:34},{s:"3 × (8 min trote + 1 min caminhada)",min:37},{s:"15 min de trote contínuo",min:25}]},
+      {key:"f1", type:"str", title:STR_BASE_A.name, set:STR_BASE_A, w:strWeeks()},
+      {key:"r2", type:"run", title:"Caminhada + trote", z:"trote", warm:"5 min de caminhada antes e 5 min depois.",
+       w:[{s:"8 × (1 min trote + 2 min caminhada)",min:34},{s:"8 × (1:30 trote + 1:30 caminhada)",min:34},{s:"7 × (2 min trote + 1 min caminhada)",min:31},{s:"6 × (1:30 trote + 1:30 caminhada)",min:28},{s:"5 × (4 min trote + 1 min caminhada)",min:35},{s:"4 × (6 min trote + 1 min caminhada)",min:38},{s:"2 × (12 min trote + 2 min caminhada)",min:38},{s:"20 min de trote contínuo",min:30}]},
+      {key:"f2", type:"str", title:STR_BASE_B.name, set:STR_BASE_B, w:strWeeks()},
+      {key:"r3", type:"run", title:"Treino longo", z:"trote", long:true, warm:"5 min de caminhada antes e 5 min depois.",
+       w:[{s:"10 × (1 min trote + 2 min caminhada)",min:40},{s:"10 × (1:30 trote + 1:30 caminhada)",min:40},{s:"8 × (2 min trote + 1 min caminhada)",min:34},{s:"6 × (2 min trote + 1 min caminhada)",min:28},{s:"6 × (4 min trote + 1 min caminhada)",min:40},{s:"3 × (10 min trote + 1 min caminhada)",min:43},{s:"2 × (15 min trote + 1 min caminhada)",min:42},{s:"Desafio: 30 min de trote sem parar",min:40,n:"Se precisar caminhar, tudo bem: caminhe 1 min e volte a trotar. Anote quanto conseguiu."}]},
+    ],
+  },
+  A_low: null, // gerada abaixo (baixo impacto)
+  B: {
+    name:"Rumo aos 5 km", short:"Base",
+    goal:"Completar 5 km correndo",
+    sub:"Três corridas por semana (leve, variada e longa) e dois dias de fortalecimento. Na semana 8 você testa os 5 km.",
+    sessions:[
+      {key:"r1", type:"run", title:"Corrida leve", z:"leve", warm:"Comece caminhando 3 min.",
+       w:[{s:"20 min leve",min:20},{s:"22 min leve",min:22},{s:"25 min leve",min:25},{s:"20 min leve",min:20},{s:"25 min leve",min:25},{s:"28 min leve",min:28},{s:"30 min leve",min:30},{s:"15 min leve + 4 acelerações de 15 s",min:18}]},
+      {key:"f1", type:"str", title:STR_BASE_A.name, set:STR_BASE_A, w:strWeeks()},
+      {key:"r2", type:"run", title:"Corrida variada (fartlek)", z:"mod", warm:"Aquecimento completo (abaixo) ou 8 min de trote leve.",
+       w:[{s:"6 × (2 min moderado + 2 min leve)",min:34,r:"leve trotando"},{s:"6 × (3 min moderado + 2 min leve)",min:40},{s:"5 × (4 min moderado + 2 min leve)",min:40},{s:"4 × (2 min moderado + 2 min leve)",min:26},{s:"4 × (5 min moderado + 2 min leve)",min:38},{s:"3 × (7 min moderado + 2 min leve)",min:37},{s:"3 × (8 min moderado + 2 min leve)",min:40},{s:"15 min leve + 4 acelerações de 20 s",min:20}]},
+      {key:"f2", type:"str", title:STR_BASE_B.name, set:STR_BASE_B, w:strWeeks()},
+      {key:"r3", type:"run", title:"Longão", z:"longo", long:true, warm:"Comece bem devagar nos primeiros 5 min.",
+       w:[{s:"25 min",min:25},{s:"30 min",min:30},{s:"35 min",min:35},{s:"25 min",min:25},{s:"35 min",min:35},{s:"40 min",min:40},{s:"45 min",min:45},{s:"Teste: 5 km",km:5,test:true,n:"Faça o aquecimento completo. Comece num ritmo confortável e acelere só no último km. Anote seu tempo!"}]},
+    ],
+  },
+  C: {
+    name:"5 km mais rápido", short:"Intermediário",
+    goal:"Baixar o tempo nos 5 km",
+    sub:"Quatro corridas (tiros, leve, ritmo forte e longão) e um dia de força específica pra corredores. Teste de 5 km na semana 8.",
+    sessions:[
+      {key:"r2", type:"run", title:"Intervalado", z:"int", warm:"Aquecimento completo antes. 10 min leve no final.",
+       w:[{s:"6 × 400 m",z:"tiro",r:"1:30 caminhando",km:6},{s:"5 × 600 m",z:"int",r:"2 min trotando",km:6},{s:"5 × 800 m",z:"int",r:"2 min trotando",km:7},{s:"4 × 400 m leve",z:"int",r:"2 min",km:5},{s:"4 × 1000 m",z:"int",r:"2:30 trotando",km:7},{s:"6 × 800 m",z:"int",r:"2 min trotando",km:8},{s:"3 × 1200 m",z:"int",r:"3 min trotando",km:7},{s:"6 × 200 m soltos",z:"tiro",r:"1:30",km:4}]},
+      {key:"r1", type:"run", title:"Corrida leve", z:"leve",
+       w:[{s:"30 min leve",min:30},{s:"30 min leve",min:30},{s:"35 min leve",min:35},{s:"25 min leve",min:25},{s:"35 min leve",min:35},{s:"35 min leve + 4 acelerações",min:38},{s:"40 min leve",min:40},{s:"20 min bem leve",min:20,z:"regen"}]},
+      {key:"r3", type:"run", title:"Ritmo forte (limiar)", z:"tempo", warm:"10 min leve antes e 5–10 min leve depois.",
+       w:[{s:"15 min contínuos",km:6},{s:"2 × 10 min",r:"2 min trotando",km:7},{s:"20 min contínuos",km:7},{s:"10 min contínuos",km:5},{s:"3 × 8 min",r:"2 min trotando",km:8},{s:"25 min contínuos",km:8},{s:"2 × 12 min",r:"2 min trotando",km:8},{s:"Descanso ou 20 min bem leve",z:"regen",min:20}]},
+      {key:"f1", type:"str", title:STR_RUN.name, set:STR_RUN, w:strWeeks()},
+      {key:"r4", type:"run", title:"Longão", z:"longo", long:true,
+       w:[{s:"40 min",min:40},{s:"45 min",min:45},{s:"50 min",min:50},{s:"40 min",min:40},{s:"55 min",min:55},{s:"60 min",min:60},{s:"60 min, últimos 10 em ritmo moderado",min:60},{s:"Teste: 5 km",km:5,test:true,z:"int",n:"Aquecimento completo. Divida a prova: 1º km controlado, do 2º ao 4º firme, último km com tudo. Anote seu tempo pra montar o próximo ciclo."}]},
+    ],
+  },
+  D: {
+    name:"Rumo aos 10 km", short:"Intermediário",
+    goal:"Completar 10 km",
+    sub:"Quatro corridas com o longão crescendo em quilômetros e um dia de força específica. Teste de 10 km na semana 8.",
+    sessions:[
+      {key:"r2", type:"run", title:"Intervalado", z:"int", warm:"Aquecimento completo antes. 10 min leve no final.",
+       w:[{s:"6 × (3 min forte + 2 min leve)",z:"tempo",km:7},{s:"5 × (4 min forte + 2 min leve)",z:"tempo",km:7},{s:"4 × 1000 m",z:"int",r:"2 min trotando",km:7},{s:"4 × (3 min forte + 2 min leve)",z:"tempo",km:6},{s:"5 × 1000 m",z:"int",r:"2 min trotando",km:8},{s:"4 × 1500 m",z:"tempo",r:"2:30 trotando",km:9},{s:"3 × 2000 m",z:"tempo",r:"2:30 trotando",km:9},{s:"6 × 1 min soltos",z:"int",r:"1 min",km:5}]},
+      {key:"r1", type:"run", title:"Corrida leve", z:"leve",
+       w:[{s:"30 min leve",min:30},{s:"35 min leve",min:35},{s:"35 min leve",min:35},{s:"30 min leve",min:30},{s:"40 min leve",min:40},{s:"40 min leve + 4 acelerações",min:43},{s:"45 min leve",min:45},{s:"25 min bem leve",min:25,z:"regen"}]},
+      {key:"r3", type:"run", title:"Ritmo forte (limiar)", z:"tempo", warm:"10 min leve antes e 5–10 min leve depois.",
+       w:[{s:"20 min contínuos",km:7},{s:"25 min contínuos",km:8},{s:"2 × 12 min",r:"2 min trotando",km:8},{s:"15 min contínuos",km:6},{s:"30 min contínuos",km:9},{s:"2 × 15 min",r:"2 min trotando",km:9},{s:"30 min contínuos",km:9},{s:"Descanso ou 20 min bem leve",z:"regen",min:20}]},
+      {key:"f1", type:"str", title:STR_RUN.name, set:STR_RUN, w:strWeeks()},
+      {key:"r4", type:"run", title:"Longão", z:"longo", long:true,
+       w:[{s:"6 km",km:6},{s:"7 km",km:7},{s:"8 km",km:8},{s:"6 km",km:6},{s:"9 km",km:9},{s:"10 km",km:10},{s:"11 km",km:11},{s:"Teste: 10 km",km:10,test:true,z:"tempo",n:"Aquecimento completo. Primeira metade controlada, segunda metade acelerando aos poucos. Hidrate antes."}]},
+    ],
+  },
+  E: {
+    name:"10 km de performance", short:"Avançado",
+    goal:"Baixar o tempo nos 10 km",
+    sub:"Cinco corridas por semana com dois treinos de qualidade. Inclua 2 sessões curtas de força (20 min) depois das corridas leves.",
+    sessions:[
+      {key:"r2", type:"run", title:"Intervalado", z:"int", warm:"Aquecimento completo antes. 10 min leve no final.",
+       w:[{s:"6 × 800 m",z:"int",r:"2 min trotando",km:9},{s:"5 × 1000 m",z:"int",r:"2 min trotando",km:9},{s:"4 × 1200 m",z:"int",r:"2:30 trotando",km:9},{s:"6 × 400 m",z:"tiro",r:"1:30",km:7},{s:"5 × 1200 m",z:"int",r:"2:30 trotando",km:10},{s:"4 × 1600 m",z:"int",r:"3 min trotando",km:11},{s:"3 × 2000 m",z:"int",r:"3 min trotando",km:11},{s:"6 × 200 m soltos",z:"tiro",r:"1:30",km:6}]},
+      {key:"r1", type:"run", title:"Regenerativo + força", z:"regen", strNote:true,
+       w:[{s:"30 min",min:30},{s:"30 min",min:30},{s:"35 min",min:35},{s:"30 min",min:30},{s:"35 min",min:35},{s:"35 min",min:35},{s:"40 min",min:40},{s:"25 min",min:25}]},
+      {key:"r4", type:"run", title:"Ritmo forte (limiar)", z:"tempo", warm:"10 min leve antes e 5–10 min leve depois.",
+       w:[{s:"20 min contínuos",km:8},{s:"2 × 12 min",r:"2 min trotando",km:9},{s:"25 min contínuos",km:9},{s:"15 min contínuos",km:7},{s:"3 × 10 min",r:"2 min trotando",km:10},{s:"30 min contínuos",km:10},{s:"2 × 18 min",r:"2 min trotando",km:11},{s:"20 min bem leve",z:"regen",min:20}]},
+      {key:"r3", type:"run", title:"Leve + acelerações + força", z:"leve", strNote:true,
+       w:[{s:"40 min + 6 acelerações",min:43},{s:"40 min + 6 acelerações",min:43},{s:"45 min + 6 acelerações",min:48},{s:"35 min",min:35},{s:"45 min + 6 acelerações",min:48},{s:"50 min + 6 acelerações",min:53},{s:"50 min + 6 acelerações",min:53},{s:"25 min + 4 acelerações",min:27}]},
+      {key:"r5", type:"run", title:"Longão", z:"longo", long:true,
+       w:[{s:"10 km",km:10},{s:"12 km",km:12},{s:"13 km",km:13},{s:"10 km",km:10},{s:"14 km",km:14},{s:"15 km, últimos 3 em ritmo moderado",km:15},{s:"16 km",km:16},{s:"Teste: 10 km",km:10,test:true,z:"int",n:"Aquecimento completo. Saia no ritmo-alvo, não mais rápido. Do 7º km em diante, aperte."}]},
+    ],
+  },
+};
+// Trilha iniciante de baixo impacto: 2 semanas de caminhada antes de começar o trote
+(function(){
+  const A = TRACKS.A, low = JSON.parse(JSON.stringify(A));
+  low.name = "Do zero aos 20 minutos"; low.goal = "Trotar 20 minutos sem parar";
+  low.sub = "Começamos com caminhada rápida pra preparar articulações e fôlego, depois entra o trote aos poucos. Fortalecimento 2× na semana.";
+  const camW = [{s:"30 min de caminhada rápida",min:30,z:"cam"},{s:"35 min de caminhada rápida",min:35,z:"cam"}];
+  const cam = (m) => ({s:`${m} min de caminhada rápida`, min:m, z:"cam"});
+  const finals = {r1:{s:"10 min de trote contínuo",min:20}, r2:{s:"12 min de trote contínuo",min:22},
+    r3:{s:"Desafio: 20 min de trote sem parar",min:30,n:"Se precisar caminhar, caminhe 1 min e volte. Anote quanto conseguiu."}};
+  low.sessions.forEach((ses, i) => {
+    if(ses.type !== "run") return;
+    const o = A.sessions[i].w;
+    ses.w = ses.long
+      ? [cam(40), cam(45), o[0], cam(35), o[1], o[2], o[4], finals.r3]
+      : [cam(30), cam(35), o[0], o[0], o[1], o[2], o[4], finals[ses.key]];
+  });
+  low.sessions.forEach(s => s.type==="str" && (s.w = strWeeks()));
+  TRACKS.A_low = low;
+})();
+
+const WEEKINFO = [
+  {tag:"Adaptação", txt:"Semana de pegar o jeito. Termine cada treino com a sensação de que daria pra fazer um pouco mais."},
+  {tag:"Construção", txt:"O volume sobe um pouco. Mantenha os treinos leves realmente leves."},
+  {tag:"Construção", txt:"Semana mais puxada do primeiro bloco. Durma bem e se hidrate."},
+  {tag:"Descanso ativo", cls:"load", txt:"Volume menor de propósito: é aqui que o corpo assimila o treino. Não compense correndo mais."},
+  {tag:"Desenvolvimento", txt:"Começa o segundo bloco, com treinos um pouco mais longos."},
+  {tag:"Desenvolvimento", txt:"Semana de maior carga. Se alguma dor aparecer e não passar em 2 dias, diminua."},
+  {tag:"Pico", txt:"Última semana forte. Na próxima, o corpo descansa pra render no teste."},
+  {tag:"Teste", cls:"test", txt:"Volume baixo e teste no último treino da semana. Anote o resultado: ele monta o seu próximo ciclo."},
+];
+
+const WARMUP = [
+  {title:"Mobilidade", time:"3–4 min", items:[["Rotação de quadril","10 /lado",FW("4615","hip-swirls")],["Balanço de perna frente e trás","10 /perna",FW("3502","back-forward-leg-swings")],["Balanço de perna lateral","10 /perna",FW("4630","side-to-side-leg-swings")],["World's greatest stretch","4 /lado",FW("4633","worlds-greatest-stretch")]]},
+  {title:"Ativação", time:"2–3 min", items:[["Ponte com marcha","2 × 8 /lado",FW("3561","glute-bridge-march")],["Afundo com rotação","6 /lado",FW("1688","lunge-with-twist")],["Saltitos de tornozelo","2 × 15",FW("4904","toe-jump")]]},
+  {title:"Educativos de corrida", time:"3–4 min", items:[["Skipping alto","2 × 20 m",FW("3091","high-knee-skips")],["Anfersen (calcanhar ao glúteo)","2 × 20 m",FW("0146","butt-kicks")],["Corrida com elevação de joelhos","2 × 20 m",FW("3556","high-knee-run")]]},
+  {title:"Acelerações", time:"2 min", items:[["Comece leve e chegue perto do ritmo do treino; volte caminhando","3 × 60–80 m",null]]},
+];
+
+const PARQ = [
+  "Algum médico já disse que você tem problema de coração e que só deveria fazer atividade física recomendada por ele?",
+  "Você sente dor no peito quando faz atividade física?",
+  "No último mês, você sentiu dor no peito mesmo sem fazer atividade física?",
+  "Você perde o equilíbrio por tontura ou já desmaiou alguma vez?",
+  "Você tem problema nos ossos ou articulações que pode piorar com atividade física?",
+  "Você toma remédio para pressão arterial ou para o coração?",
+  "Existe alguma outra razão pela qual você não deveria fazer atividade física?",
+];
+
+/* ================== MOTOR ================== */
+function pickTrack(d){
+  const bmi = d.peso / Math.pow(d.altura/100, 2);
+  if(d.exp === "zero") return (bmi >= 30 || d.idade >= 60 || d.parqYes) ? "A_low" : "A";
+  if(d.exp === "pouco") return "B";
+  if(d.exp === "5k") return (d.obj === "10k" || d.obj === "10kmelhor") ? "D" : "C";
+  if(d.exp === "10k") return (d.obj === "5kmelhor") ? "C" : "E";
+  return "B";
+}
+function buildPlan(d){
+  const tk = pickTrack(d), T = TRACKS[tk];
+  const days = [...d.dias].map(Number).sort((a,b)=> ((a+6)%7) - ((b+6)%7)); // segunda primeiro
+  const p5 = d.t5 ? d.t5/5 : null;
+  return {tk, T, days, p5, d};
+}
+function kcal(item, ses, plan){
+  const kg = plan.d.peso;
+  if(ses.type === "str") return Math.round(4.5 * kg * (item.min||20)/60);
+  if(item.km) return Math.round(1.0 * kg * item.km);
+  const met = {cam:4.3, trote:6.5, regen:7, leve:8, longo:8, mod:9}[item.z || ses.z] || 8;
+  return Math.round(met * kg * (item.min||30)/60);
+}
+
+/* ================== FORMULÁRIO ================== */
+let step = 1;
+const form = $("#wizard");
+$("#parq").innerHTML = PARQ.map((q,i)=>`
+  <div class="pq"><p>${i+1}. ${esc(q)}</p>
+    <div class="yn" role="radiogroup" aria-label="Pergunta ${i+1}">
+      <label><input type="radio" name="pq${i}" value="nao"><span>Não</span></label>
+      <label><input type="radio" name="pq${i}" value="sim"><span>Sim</span></label>
+    </div></div>`).join("");
+
+function val(n){ const el = form.elements[n]; if(!el) return ""; if(el instanceof RadioNodeList) return el.value; return el.value.trim(); }
+function showStep(n){
+  step = n;
+  $$(".step").forEach(s => s.hidden = Number(s.dataset.step) !== n);
+  $$(".steps i").forEach((b,i)=> b.classList.toggle("on", i < n));
+  $("#back").hidden = n === 1;
+  $("#next").textContent = n === 4 ? "Gerar minha planilha" : "Continuar";
+  $("#err").textContent = "";
+}
+function updateT5(){
+  const e = val("exp");
+  $("#t5wrap").hidden = !(e === "5k" || e === "10k");
+}
+form.addEventListener("change", e => {
+  if(e.target.name === "exp") updateT5();
+  if(e.target.name === "dias"){
+    const n = $$("input[name=dias]:checked").length, dc = $("#daycount");
+    dc.textContent = `${n} de 5 dias escolhidos` + (n>5 ? " · desmarque " + (n-5) : n<5 ? " · escolha mais " + (5-n) : "");
+    dc.classList.toggle("bad", n !== 5);
+  }
+});
+function validate(n){
+  if(n === 1){
+    if(val("nome").length < 2) return "Coloque seu nome.";
+    const w = val("whats").replace(/\D/g,"");
+    if(w.length < 10 || w.length > 13) return "Confira o WhatsApp com DDD.";
+    const i = +val("idade"), p = +String(val("peso")).replace(",","."), a = +val("altura");
+    if(!(i >= 14 && i <= 90)) return "Confira sua idade.";
+    if(!(p >= 30 && p <= 250)) return "Confira seu peso em kg.";
+    if(!(a >= 120 && a <= 220)) return "Confira sua altura em cm (ex.: 165).";
+    if(i < 18) return "Por enquanto a planilha é para maiores de 18 anos. Procure um profissional de educação física para te acompanhar.";
+  }
+  if(n === 2){
+    if(!val("exp")) return "Escolha a frase que mais combina com você.";
+    if(!val("obj")) return "Escolha seu objetivo.";
+    const m = val("t5min"), s = val("t5seg");
+    if(m && !(+m >= 14 && +m <= 70)) return "O tempo de 5 km parece estranho. Confira os minutos.";
+    if(s && !(+s >= 0 && +s <= 59)) return "Os segundos vão de 0 a 59.";
+  }
+  if(n === 3){
+    if($$("input[name=dias]:checked").length !== 5) return "Escolha exatamente 5 dias.";
+  }
+  if(n === 4){
+    for(let i=0;i<PARQ.length;i++) if(!val("pq"+i)) return `Responda a pergunta ${i+1} do check-up.`;
+    if(!form.elements.aceite.checked) return "Marque a autorização pra gerar a planilha.";
+  }
+  return "";
+}
+$("#next").addEventListener("click", () => {
+  const e = validate(step);
+  if(e){ $("#err").textContent = e; return; }
+  if(step < 4){ showStep(step+1); form.scrollIntoView({behavior:"smooth",block:"start"}); return; }
+  submit();
+});
+$("#back").addEventListener("click", () => { showStep(step-1); form.scrollIntoView({behavior:"smooth",block:"start"}); });
+$("#startBtn").addEventListener("click", e => { e.preventDefault(); $("#form").scrollIntoView({behavior:"smooth"}); setTimeout(()=>form.elements.nome.focus({preventScroll:true}),400); });
+
+function collect(){
+  const m = +val("t5min"), s = +val("t5seg") || 0;
+  const parq = PARQ.map((_,i)=> val("pq"+i) === "sim");
+  return {
+    nome: val("nome"), whats: val("whats").replace(/\D/g,""), idade: +val("idade"),
+    peso: +String(val("peso")).replace(",","."), altura: +val("altura"), cidade: val("cidade"),
+    exp: val("exp"), obj: val("obj"), local: val("local") || "rua",
+    t5: (m >= 14 && (val("exp")==="5k"||val("exp")==="10k")) ? m*60 + s : null,
+    dias: $$("input[name=dias]:checked").map(x=>+x.value),
+    parq, parqYes: parq.some(Boolean),
+  };
+}
+function sendLead(d, plan){
+  if(!CONFIG.LEADS_URL) return;
+  const q = new URLSearchParams(location.search);
+  const body = new URLSearchParams({
+    nome:d.nome, whatsapp:d.whats, idade:d.idade, peso:d.peso, altura:d.altura, cidade:d.cidade,
+    experiencia:d.exp, objetivo:d.obj, tempo5k: d.t5 ? fmtPace(d.t5) : "", local:d.local,
+    dias: plan.days.map(x=>DAYS[x]).join(" "), trilha: plan.T.name,
+    parq_alerta: d.parqYes ? "SIM" : "não",
+    parq_respostas: d.parq.map((x,i)=> x ? (i+1) : null).filter(Boolean).join(","),
+    origem: q.get("utm_source") || q.get("origem") || document.referrer || "direto",
+    campanha: q.get("utm_campaign") || "",
+  });
+  try{
+    if(navigator.sendBeacon && navigator.sendBeacon(CONFIG.LEADS_URL, body)) return;
+  }catch(e){}
+  fetch(CONFIG.LEADS_URL, {method:"POST", mode:"no-cors", body}).catch(()=>{});
+}
+function submit(){
+  const d = collect();
+  const plan = buildPlan(d);
+  sendLead(d, plan);
+  const saved = {d, created: Date.now(), id: Date.now().toString(36)};
+  store.set("tc_plan", saved);
+  openPlan(saved, true);
+}
+
+/* ================== RENDER DA PLANILHA ================== */
+let CUR = null, WEEK = 0;
+function doneKey(){ return "tc_done_" + CUR.id; }
+function getDone(){ return store.get(doneKey()) || {}; }
+function setDone(k, v){ const x = getDone(); if(v) x[k]=1; else delete x[k]; store.set(doneKey(), x); }
+
+function openPlan(saved, fresh){
+  const plan = buildPlan(saved.d);
+  CUR = {...plan, id: saved.id, created: saved.created};
+  $("#viewStart").hidden = true; $("#viewPlan").hidden = false;
+  $("#topMyPlan").hidden = true;
+  // semana atual pela data
+  const wk = Math.floor((Date.now() - saved.created) / (7*864e5));
+  WEEK = Math.max(0, Math.min(7, fresh ? 0 : wk));
+  renderHead(); renderWeeks(); renderWeek(); renderZones(); renderOverview(); renderWarm(); renderCTA();
+  window.scrollTo({top:0});
+}
+function renderHead(){
+  const {T, d, p5, days, tk} = CUR;
+  $("#pTitle").innerHTML = `${esc(firstName(d.nome))},<br><span>${esc(T.name)}</span>`;
+  $("#pSub").textContent = T.sub;
+  const bmi = d.peso / Math.pow(d.altura/100,2);
+  $("#pMeta").innerHTML = [
+    ["Objetivo", T.goal], ["Nível", T.short],
+    ["Dias", days.map(x=>DAYS[x]).join(" · ")],
+    p5 ? ["Seu 5 km hoje", fmtPace(d.t5)] : null,
+  ].filter(Boolean).map(([a,b])=>`<div><small>${esc(a)}</small><b>${esc(b)}</b></div>`).join("");
+  let al = "";
+  if(d.parqYes) al += `<div class="alert red"><b>Antes de começar, fale com um médico.</b>Você respondeu "sim" em pelo menos uma pergunta do check-up. Leve esta planilha na consulta e só comece com a liberação médica. Se quiser, a gente monta o treino junto com você e com o seu médico.</div>`;
+  if(tk === "A_low" && !d.parqYes) al += `<div class="alert soft"><b>Começamos com caminhada, de propósito.</b>Pra proteger joelhos e tornozelos, as duas primeiras semanas são de caminhada rápida. Prefira terra, grama ou esteira nos treinos de trote.</div>`;
+  if(d.exp === "pouco" && (d.obj === "10k" || d.obj === "10kmelhor")) al += `<div class="alert soft"><b>Primeiro os 5 km, depois os 10.</b>Montamos este ciclo pra consolidar os 5 km com segurança. Ao terminar, refaça a planilha com o seu novo tempo e o objetivo de 10 km.</div>`;
+  if(d.exp === "zero" && d.obj !== "comecar") al += `<div class="alert soft"><b>Um passo de cada vez.</b>Pra quem está começando, o primeiro objetivo é correr 30 min sem parar. Isso já dá uns 4 a 5 km. Depois deste ciclo, refaça a planilha.</div>`;
+  $("#pAlerts").innerHTML = al;
+  $("#printNote").textContent = `Planilha gerada em ${new Date(CUR.created).toLocaleDateString("pt-BR")} para ${d.nome}.`;
+}
+function weekComplete(w){
+  const done = getDone(); return CUR.T.sessions.every((_,i)=> done[`${w}_${i}`]);
+}
+function renderWeeks(){
+  $("#wk").innerHTML = Array.from({length:8},(_,i)=>`<button type="button" role="tab" aria-selected="${i===WEEK}" class="${i===WEEK?"on":""} ${weekComplete(i)?"full":""}" data-w="${i}">${i+1}</button>`).join("");
+}
+$("#wk").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; WEEK = +b.dataset.w; renderWeeks(); renderWeek(); });
+
+function runStats(item, ses){
+  const {p5, d} = CUR, z = item.z || ses.z, Z = ZONES[z], out = [];
+  const zr = zoneRange(z, p5);
+  if(zr){
+    if(d.local !== "esteira") out.push(["Ritmo", zr.pace, "/km"]);
+    if(d.local !== "rua") out.push(["Esteira", zr.kmh, "km/h"]);
+  }
+  out.push(["Esforço", Z.pse, ""]);
+  if(item.r) out.push(["Recuperação", item.r, ""]);
+  if(item.km && !item.test) out.push(["Total aprox.", "~" + item.km, "km"]);
+  return out;
+}
+function estTime(item, ses){
+  const {p5} = CUR; const zr = zoneRange(item.z || ses.z, p5);
+  if(item.km && zr) return Math.round(zr.mid * item.km / 60);
+  return item.min || null;
+}
+function renderWeek(){
+  const {T, days} = CUR, wi = WEEKINFO[WEEK], done = getDone();
+  $("#weekinfo").innerHTML = `<h2>Semana ${WEEK+1}</h2><span class="tag ${wi.cls||""}">${wi.tag}</span><p>${wi.txt}</p>`;
+  $("#sessions").innerHTML = T.sessions.map((ses, i) => {
+    const item = ses.w[WEEK], k = `${WEEK}_${i}`, isDone = !!done[k];
+    const z = item.z || ses.z, Z = ZONES[z] || {};
+    const color = ses.type === "str" ? "--str" : (item.test ? "--hard" : Z.c);
+    let body = "";
+    if(ses.type === "str"){
+      body = `<div class="mainset">${esc(item.s)}</div>
+        <p class="sdesc">Faça os exercícios em sequência, 30–45 s de pausa entre eles e 1–2 min entre as voltas. Toque no nome pra ver como fazer.</p>
+        <ul class="exlist">${ses.set.ex.map(([n,r])=>`<li><a href="${EX[n]||YS(n)}" target="_blank" rel="noopener">${esc(n)}</a><span>${esc(r)}</span></li>`).join("")}</ul>`;
+    } else {
+      const st = runStats(item, ses);
+      const t = estTime(item, ses);
+      if(t) st.push([item.test ? "Tempo estimado" : "Duração", "~"+t, "min"]);
+      body = `<div class="mainset">${esc(item.s)}</div>
+        <div class="stats">${st.map(([a,b,c])=>`<div class="stat"><small>${esc(a)}</small><b class="num">${esc(b)} ${esc(c)}</b></div>`).join("")}</div>
+        <p class="sdesc">${esc(Z.d||"")}${item.n ? " " + esc(item.n) : ""}</p>
+        ${ses.warm ? `<p class="sdesc" style="margin-top:4px"><b>Antes/depois:</b> ${esc(ses.warm)}</p>` : ""}
+        ${ses.strNote ? `<details class="more"><summary>Força depois da corrida (20 min)</summary><ul class="exlist">${STR_RUN.ex.map(([n,r])=>`<li><a href="${EX[n]||YS(n)}" target="_blank" rel="noopener">${esc(n)}</a><span>${esc(r)}</span></li>`).join("")}</ul><p>2 voltas. Na semana 4 e na 8, só 1 volta.</p></details>` : ""}`;
+    }
+    return `<article class="ses ${isDone?"done":""}" style="--c:var(${color})">
+      <div class="shead"><div><div class="sday">${DAYN[days[i]]}${ses.long?" · treino principal":""}</div><h3>${esc(item.test ? "Teste" : ses.title)}</h3></div>
+        <button type="button" class="check ${isDone?"on":""}" data-k="${k}" aria-pressed="${isDone}">${isDone?"✓ Feito":"Marcar feito"}</button></div>
+      ${body}
+      <p class="sdesc" style="margin-top:8px;font-size:13px;color:var(--mute)">Gasto estimado: ~${kcal(item, ses, CUR)} kcal</p>
+    </article>`;
+  }).join("");
+}
+$("#sessions").addEventListener("click", e => {
+  const b = e.target.closest(".check"); if(!b) return;
+  const on = !b.classList.contains("on"); setDone(b.dataset.k, on);
+  renderWeek(); renderWeeks();
+  if(on && weekComplete(WEEK)) toast(WEEK === 7 ? "Ciclo completo! Refaça a planilha com seu novo tempo." : `Semana ${WEEK+1} completa! 💪`);
+});
+function renderZones(){
+  const {p5, T, d} = CUR;
+  const used = new Set();
+  T.sessions.forEach(s => s.type==="run" && s.w.forEach(x => used.add(x.z || s.z)));
+  const order = ["cam","trote","regen","leve","longo","mod","tempo","int","tiro"].filter(z=>used.has(z));
+  $("#zonesIntro").textContent = p5
+    ? `Calculados a partir do seu tempo de 5 km (${fmtPace(d.t5)}). Em dia quente ou de subida, guie-se pelo esforço.`
+    : `Sem um tempo de 5 km, guie-se pela escala de esforço (PSE) de 0 a 10. Depois do teste da semana 8, refaça a planilha com o seu tempo pra ter ritmos exatos.`;
+  $("#zones").innerHTML = order.map(z => {
+    const Z = ZONES[z], r = zoneRange(z, p5);
+    const right = r ? `<div class="zr"><b class="num">${d.local!=="esteira" ? r.pace+" /km" : r.kmh+" km/h"}</b><br><span class="num">${d.local==="ambos" ? r.kmh+" km/h" : Z.pse}</span></div>` : `<div class="zr"><b>${Z.pse}</b></div>`;
+    return `<div class="zone" style="--c:var(${Z.c})"><i></i><div><b>${Z.name}</b><span>${Z.d}</span></div>${right}</div>`;
+  }).join("");
+}
+function renderOverview(){
+  const {T, days} = CUR;
+  const head = `<tr><th>Semana</th>${T.sessions.map((s,i)=>`<th>${DAYS[days[i]]}</th>`).join("")}</tr>`;
+  const rows = Array.from({length:8},(_,w)=>`<tr><td>${w+1}<br><span style="font-weight:400;font-size:11px;color:var(--mute)">${WEEKINFO[w].tag}</span></td>${T.sessions.map(s=>{
+    const it = s.w[w], Z = ZONES[it.z||s.z]||{};
+    const c = s.type==="str" ? "--str" : (it.test ? "--hard" : Z.c);
+    return `<td style="--c:var(${c})"><em>${esc(it.test ? "Teste" : s.title)}</em>${esc(it.s)}</td>`;
+  }).join("")}</tr>`).join("");
+  $("#ov").innerHTML = `<thead>${head}</thead><tbody>${rows}</tbody>`;
+}
+function renderWarm(){
+  $("#warm").innerHTML = WARMUP.map(g=>`<div class="wg"><h3>${g.title}<small>${g.time}</small></h3><ul class="exlist">${g.items.map(([n,r,l])=>`<li>${l?`<a href="${l}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n)}<span>${esc(r)}</span></li>`).join("")}</ul></div>`).join("");
+}
+function renderCTA(){
+  const {d, T} = CUR;
+  const msg = `Oi! Sou ${d.nome}, montei minha planilha no Todos Correm (${T.name}) e quero saber sobre o acompanhamento com avaliação física.`;
+  $("#waBtn").href = `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(msg)}`;
+}
+
+/* ================== AÇÕES ================== */
+$("#printBtn").addEventListener("click", () => window.print());
+$("#redoBtn").addEventListener("click", () => {
+  if(CUR && CUR.d){ // pré-preenche com os dados atuais
+    const d = CUR.d, f = form.elements;
+    f.nome.value = d.nome; f.whats.value = d.whats; f.idade.value = d.idade; f.peso.value = d.peso; f.altura.value = d.altura; f.cidade.value = d.cidade || "";
+  }
+  $("#viewPlan").hidden = true; $("#viewStart").hidden = false; $("#topMyPlan").hidden = !store.get("tc_plan");
+  showStep(1); history.replaceState(null, "", location.pathname + location.search);
+  $("#form").scrollIntoView();
+});
+$("#shareBtn").addEventListener("click", async () => {
+  const d = {...CUR.d}; delete d.whats; delete d.cidade;
+  const code = btoa(unescape(encodeURIComponent(JSON.stringify({d, c: CUR.created}))));
+  const url = location.origin + location.pathname + "#p=" + code;
+  try{
+    if(navigator.share){ await navigator.share({title:"Minha planilha · Todos Correm", url}); return; }
+    await navigator.clipboard.writeText(url); toast("Link copiado. Salve nos favoritos!");
+  }catch(e){ prompt("Copie o link da sua planilha:", url); }
+});
+$("#topMyPlan").addEventListener("click", e => { e.preventDefault(); const s = store.get("tc_plan"); if(s) openPlan(s); });
+
+/* ================== INÍCIO ================== */
+(function init(){
+  const h = location.hash.match(/#p=(.+)$/);
+  if(h){
+    try{
+      const o = JSON.parse(decodeURIComponent(escape(atob(h[1]))));
+      const own = store.get("tc_plan");
+      const saved = (own && own.created === o.c) ? own : {d:o.d, created:o.c, id:o.c.toString(36)};
+      openPlan(saved); return;
+    }catch(e){}
+  }
+  const s = store.get("tc_plan");
+  if(s && s.d){ openPlan(s); return; }
+  showStep(1);
+})();
+</script>
+</body>
+</html>
