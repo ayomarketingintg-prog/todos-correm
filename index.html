@@ -1165,7 +1165,7 @@ async function drawCard(){
     x.strokeStyle = "#14161A"; x.lineWidth = 6; x.lineCap = "round";
     [[0.7,0.28],[0.5,0.5],[0.85,0.72]].reverse().forEach(([len,yy],k)=>{ x.beginPath(); x.moveTo(P+11, y+s*[0.28,0.5,0.72][k]); x.lineTo(P+11+(s-22)*[0.4,0.65,0.95][k], y+s*[0.28,0.5,0.72][k]); x.stroke(); });
     sh(true); x.font = '800 44px "Barlow Condensed", sans-serif'; ls("2px"); x.fillStyle = pal.fg; x.fillText("TODOS CORREM", P+s+18, y+40); ls("0px");
-    x.font = '500 26px "Archivo", sans-serif'; x.fillStyle = pal.mute; x.textAlign = "right"; x.fillText("Planilha de corrida", W-P, y+36); x.textAlign = "left";
+    x.font = '500 26px "Archivo", sans-serif'; x.fillStyle = pal.mute; x.textAlign = "right"; x.fillText("todoscorrem.site", W-P, y+36); x.textAlign = "left";
   };
   const total = blocks.reduce((a,b)=>a+b.h, 0);
   const brandY = H - P - 48 - (cardStyle==="light" ? 10 : 0);
