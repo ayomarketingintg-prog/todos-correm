@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Todos Correm · Planilha de corrida personalizada</title>
-<meta name="description" content="Monte sua planilha de corrida personalizada: 8 semanas, 5 treinos por semana, do zero aos 10 km. A primeira semana é grátis.">
+<meta name="description" content="Monte sua planilha de corrida personalizada: 8 semanas, 5 treinos por semana, do zero aos 10 km. Comece grátis.">
 <meta name="theme-color" content="#14161A">
 <meta property="og:title" content="Todos Correm · Planilha de corrida personalizada">
-<meta property="og:description" content="8 semanas, 5 treinos por semana, montada pro seu nível em 2 minutos. Primeira semana grátis.">
+<meta property="og:description" content="8 semanas, 5 treinos por semana, montada pro seu nível em 2 minutos. Comece grátis.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FF5A1F'/%3E%3Cpath d='M14 42h36M14 32h26M14 22h16' stroke='%2314161A' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -287,12 +287,12 @@ td.lk{color:var(--mute);font-style:italic}
   <section class="hero"><div class="wrap">
     <div class="eyebrow" style="color:#9C9B97">Planilha de corrida personalizada</div>
     <h1 style="margin-top:10px">Todo mundo<br>pode <span>correr.</span></h1>
-    <p class="lead">Responda umas perguntas rápidas e receba uma planilha de 8 semanas montada pro seu nível, do primeiro trote até os 10 km. A primeira semana é por nossa conta.</p>
+    <p class="lead">Responda umas perguntas rápidas e receba uma planilha de 8 semanas montada pro seu nível, do primeiro trote até os 10 km. Comece grátis.</p>
     <a class="btn btn-brand" href="#form" id="startBtn">Começar grátis</a>
     <div class="facts">
       <div><b>8</b><small>semanas de progressão</small></div>
       <div><b>5</b><small>treinos por semana</small></div>
-      <div><b>7 dias</b><small>grátis pra testar</small></div>
+      <div><b>2 min</b><small>pra montar</small></div>
     </div>
   </div></section>
 
@@ -300,7 +300,7 @@ td.lk{color:var(--mute);font-style:italic}
     <div class="eyebrow">Como funciona</div>
     <ol>
       <li><b>Conta sobre você</b><span>Nível de corrida, objetivo, dias livres e um check-up rápido de saúde.</span></li>
-      <li><b>Treina 7 dias grátis</b><span>A primeira semana sai na hora. Gostou? Continue as 8 semanas por R$ 49,99/mês e suba de nível no final.</span></li>
+      <li><b>Comece grátis</b><span>Seu treino sai na hora, com ritmos, aquecimento e fortalecimento pro seu nível.</span></li>
       <li><b>Marca cada treino</b><span>Seu progresso fica salvo no celular. Dá pra baixar em PDF.</span></li>
     </ol>
   </div></section>
@@ -853,7 +853,7 @@ function openPlan(saved, fresh){
 function renderHead(){
   const {T, d, p5, days, tk} = CUR;
   $("#pTitle").innerHTML = `${esc(firstName(d.nome))},<br><span>${esc(T.name)}</span>`;
-  $("#pEyebrow").innerHTML = "Planilha de 8 semanas" + (subActive() ? '<span class="subok">Assinante</span>' : " · 1ª semana grátis");
+  $("#pEyebrow").innerHTML = "Planilha de 8 semanas" + (subActive() ? '<span class="subok">Assinante</span>' : "");
   $("#pSub").textContent = T.sub;
   const bmi = d.peso / Math.pow(d.altura/100,2);
   $("#pMeta").innerHTML = [
@@ -1023,7 +1023,7 @@ function paywallHTML(){
   const teaser = T.sessions.map((s,i)=>{ const it = s.w[WEEK]; const Z = ZONES[it.z||s.z]||{}; const c = s.type==="str" ? "--str" : (it.test?"--hard":Z.c);
     return `<div style="border-left-color:var(${c})"><span><b>${DAYN[days[i]]}</b> · ${esc(it.test?"Teste":s.title)}</span><span>🔒</span></div>`; }).join("");
   return `<div class="pay">
-    <div class="eyebrow" style="color:#9C9B97">Sua semana grátis acabou</div>
+    <div class="eyebrow" style="color:#9C9B97">Gostou do começo?</div>
     <h3 style="margin-top:8px">Continue <span>evoluindo</span></h3>
     <p>A semana ${WEEK+1} e todo o resto da sua planilha estão prontos pra você.</p>
     <ul>
