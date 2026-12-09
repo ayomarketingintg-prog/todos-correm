@@ -490,8 +490,9 @@ td.lk{color:var(--mute);font-style:italic}
 <script>
 /* ================== CONFIGURAÇÃO ================== */
 const CONFIG = {
-  // URL do Apps Script (Google Planilhas) que recebe os contatos. Vazio = não envia.
-  LEADS_URL: "",
+  // Formulário do Google que guarda visitas e contatos (planilha "Todos Correm - Leads e visitas"). Vazio = não envia.
+  FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLSdBoJF6YloWkQ86T6mNo1UJQHyhvcwVqGXIbVtDN6O6fAV8rA/formResponse",
+  FORM_FIELDS: { tipo: "entry.1549567171", nome: "entry.1303815123", whats: "entry.740763142", detalhes: "entry.473899114", origem: "entry.1304238174" },
   WHATSAPP: "5535933004353",
   PRICE: "R$ 49,99",
   // Link do plano de assinatura da InfinitePay. Vazio = o botão abre o WhatsApp.
@@ -806,23 +807,39 @@ function collect(){
     parq, parqYes: parq.some(Boolean),
   };
 }
-function sendLead(d, plan){
-  if(!CONFIG.LEADS_URL) return;
+function origemAtual(){
   const q = new URLSearchParams(location.search);
-  const body = new URLSearchParams({
-    nome:d.nome, whatsapp:d.whats, idade:d.idade, peso:d.peso, altura:d.altura, cidade:d.cidade,
-    experiencia:d.exp, objetivo:d.obj, tempo5k: d.t5 ? fmtPace(d.t5) : "", local:d.local,
-    dias: plan.days.map(x=>DAYS[x]).join(" "), trilha: plan.T.name,
-    parq_alerta: d.parqYes ? "SIM" : "não",
-    parq_respostas: d.parq.map((x,i)=> x ? (i+1) : null).filter(Boolean).join(","),
-    assinante: subActive() ? "sim" : "não",
-    origem: q.get("utm_source") || q.get("origem") || document.referrer || "direto",
-    campanha: q.get("utm_campaign") || "",
-  });
+  const src = q.get("utm_source") || q.get("origem") || "";
+  const camp = q.get("utm_campaign") || "";
+  let ref = "";
+  try{ ref = document.referrer ? new URL(document.referrer).hostname : ""; }catch(e){}
+  return [src || ref || "direto", camp].filter(Boolean).join(" · ");
+}
+function sendForm(campos){
+  if(!CONFIG.FORM_URL) return;
+  const F = CONFIG.FORM_FIELDS, body = new URLSearchParams();
+  for(const k in campos) if(F[k]) body.append(F[k], String(campos[k] ?? "").slice(0, 900));
+  fetch(CONFIG.FORM_URL, {method:"POST", mode:"no-cors", body}).catch(()=>{});
+}
+function sendVisit(){
+  // uma visita por aparelho a cada 30 min, pra não contar recarregamento
   try{
-    if(navigator.sendBeacon && navigator.sendBeacon(CONFIG.LEADS_URL, body)) return;
+    const last = +localStorage.getItem("tc_visita") || 0;
+    if(Date.now() - last < 30*60*1000) return;
+    localStorage.setItem("tc_visita", Date.now());
   }catch(e){}
-  fetch(CONFIG.LEADS_URL, {method:"POST", mode:"no-cors", body}).catch(()=>{});
+  const dev = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "celular" : "computador";
+  sendForm({ tipo: "visita", detalhes: dev + " · " + location.pathname, origem: origemAtual() });
+}
+function sendLead(d, plan){
+  const det = [
+    "idade " + d.idade, "peso " + d.peso + " kg", "altura " + d.altura + " cm", d.cidade,
+    "nível " + d.exp, "objetivo " + d.obj, d.t5 ? "5 km em " + fmtPace(d.t5) : "", "local " + d.local,
+    "dias " + plan.days.map(x=>DAYS[x]).join(" "), "trilha " + plan.T.name,
+    "PAR-Q " + (d.parqYes ? "ALERTA (" + d.parq.map((x,i)=> x ? (i+1) : null).filter(Boolean).join(",") + ")" : "ok"),
+    subActive() ? "assinante" : "teste grátis",
+  ].filter(Boolean).join(" | ");
+  sendForm({ tipo: "teste", nome: d.nome, whats: d.whats, detalhes: det, origem: origemAtual() });
 }
 function submit(){
   const d = collect();
@@ -1229,6 +1246,7 @@ $("#savecard").onclick = async () => {
   if(s && s.d){ openPlan(s); return; }
   showStep(1);
 })();
+sendVisit();
 </script>
 </body>
 </html>
